@@ -175,6 +175,82 @@
       letter-spacing: .12em
     }
 
+    .sidebar-search {
+      position: sticky;
+      top: -15px;
+      z-index: 2;
+      margin: 0 0 12px;
+      padding: 0 0 10px;
+      background: var(--surface)
+    }
+
+    .search-field {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) 28px;
+      align-items: center;
+      gap: 7px;
+      min-height: 43px;
+      padding: 0 7px 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface-2);
+      color: var(--muted)
+    }
+
+    .search-field:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent)
+    }
+
+    #pageSearch {
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      padding: 10px 0;
+      color: var(--text);
+      background: transparent;
+      font: inherit;
+      font-size: .85rem
+    }
+
+    #pageSearch::placeholder {
+      color: var(--muted)
+    }
+
+    #pageSearch::-webkit-search-cancel-button {
+      display: none
+    }
+
+    #clearSearch {
+      width: 28px;
+      height: 28px;
+      display: none;
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem
+    }
+
+    #clearSearch:hover {
+      color: var(--text);
+      background: var(--border)
+    }
+
+    .search-status {
+      min-height: 16px;
+      margin: 6px 5px 0;
+      color: var(--muted);
+      font-size: .72rem
+    }
+
+    .search-status:empty {
+      display: none
+    }
+
     .nav-link {
       display: grid;
       grid-template-columns: 32px minmax(0, 1fr);
@@ -188,6 +264,10 @@
       font-size: .84rem;
       font-weight: 750;
       line-height: 1.25
+    }
+
+    .nav-link[hidden] {
+      display: none
     }
 
     .nav-link span {
@@ -324,6 +404,11 @@
       transform: none
     }
 
+    .lesson:target {
+      opacity: 1;
+      transform: none
+    }
+
     .lesson-head {
       display: grid;
       grid-template-columns: 52px minmax(0, 1fr);
@@ -429,7 +514,12 @@
       padding: 18px;
       border: 1px solid var(--border);
       border-radius: 18px;
-      background: var(--surface-2)
+      background: var(--surface-2);
+      overflow-x: auto
+    }
+
+    .definition-content>.definition-card:only-child {
+      grid-column: 1 / -1
     }
 
     .definition-card h3 {
@@ -599,6 +689,14 @@
         visibility: visible;
         opacity: 1
       }
+
+      .priority-table {
+        min-width: 760px
+      }
+
+      .compare-table {
+        min-width: 650px
+      }
     }
 
     @media(max-width:680px) {
@@ -665,7 +763,8 @@
         height: 70px
       }
 
-      .sign-svg {
+      .sign-svg,
+      .sign-image {
         width: 66px;
         height: 66px
       }
@@ -690,36 +789,12 @@
         line-height: 1.55
       }
 
-      .priority-table,
-      .priority-table tbody,
-      .priority-table tr,
-      .priority-table th,
-      .priority-table td,
-      .compare-table,
-      .compare-table tbody,
-      .compare-table tr,
-      .compare-table th,
-      .compare-table td {
-        display: block;
-        width: 100%
-      }
-
-      .priority-table tr,
-      .compare-table tr {
-        border-bottom: 1px solid var(--border)
-      }
-
       .priority-table th,
       .priority-table td,
       .compare-table th,
       .compare-table td {
-        border: 0;
-        padding: 8px 10px
-      }
-
-      .priority-table th,
-      .compare-table th {
-        font-size: .84rem
+        padding: 9px;
+        font-size: .82rem
       }
 
       .topbar {
@@ -746,7 +821,8 @@
         height: 62px
       }
 
-      .sign-svg {
+      .sign-svg,
+      .sign-image {
         width: 58px;
         height: 58px
       }
@@ -815,6 +891,14 @@
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-title">Pejy rehetra</div>
+      <div class="sidebar-search">
+        <label class="search-field" for="pageSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="pageSearch" type="search" placeholder="Karohy ny lesona…" autocomplete="off">
+          <button id="clearSearch" type="button" aria-label="Fafao ny fikarohana">×</button>
+        </label>
+        <div class="search-status" id="searchStatus" aria-live="polite"></div>
+      </div>
       <a href="#fandraisana" class="nav-link active"><span>00</span>Fandraisana</a>
       <a href="#page-1" class="nav-link"><span>1</span>Pejy 1</a><a href="#page-2" class="nav-link"><span>2</span>Pejy
         2</a><a href="#page-3" class="nav-link"><span>3</span>Pejy 3</a><a href="#page-4"
@@ -840,9 +924,8 @@
         <span class="badge">🇲🇬 Boky manontolo</span>
         <h2>Fianarana auto-école amin’ny teny Malagasy</h2>
         <p>
-          Format mitovy amin’ny version teo aloha, saingy nohavaozina:
-          ny famaritana dia feno kokoa ary ny panneaux rehetra dia manana
-          icône tena mitovy endrika amin’ny panneau, fa tsy kisary check.
+        Torolalana feno hianarana ny panneaux, ny priorité ary ny fitsipiky ny
+        fifamoivoizana, miaraka amin’ny fanazavana mazava sy sary famantarana ofisialy.
         </p>
         <div class="hero-actions">
           <a class="btn btn-light" href="#page-1">Jereo ny panneaux →</a>
@@ -3408,6 +3491,53 @@
       const title = section?.querySelector('h2');
       const number = a.querySelector('span');
       if (title && number) a.replaceChildren(number, document.createTextNode(title.textContent));
+    });
+    const pageSearch = document.getElementById('pageSearch');
+    const clearSearch = document.getElementById('clearSearch');
+    const searchStatus = document.getElementById('searchStatus');
+    const normalizeSearch = value => value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase();
+    const searchIndex = links.map(link => {
+      const section = document.querySelector(link.getAttribute('href'));
+      return {
+        link,
+        text: normalizeSearch(`${link.textContent} ${section?.textContent || ''}`)
+      };
+    });
+    function runSearch() {
+      const query = normalizeSearch(pageSearch.value.trim());
+      let matches = 0;
+      searchIndex.forEach(item => {
+        const visible = !query || item.text.includes(query);
+        item.link.hidden = !visible;
+        if (visible) matches++;
+      });
+      clearSearch.style.display = query ? 'grid' : 'none';
+      searchStatus.textContent = query
+        ? `${matches} pejy hita`
+        : '';
+    }
+    pageSearch.addEventListener('input', runSearch);
+    pageSearch.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        pageSearch.value = '';
+        runSearch();
+      }
+      if (event.key === 'Enter') {
+        const firstResult = links.find(link => !link.hidden);
+        if (firstResult) {
+          event.preventDefault();
+          firstResult.click();
+        }
+      }
+    });
+    clearSearch.addEventListener('click', event => {
+      event.preventDefault();
+      pageSearch.value = '';
+      runSearch();
+      pageSearch.focus();
     });
     function closeMenu() { sidebar.classList.remove('open'); overlay.classList.remove('open') }
     menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); overlay.classList.toggle('open') });
