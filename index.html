@@ -993,6 +993,318 @@
       to { transform: translateX(300px) }
     }
 
+    .road-mark-simulator,
+    .police-simulator {
+      margin-top: 18px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface)
+    }
+
+    .chapter13-scene {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13)
+    }
+
+    .marking-scene {
+      background:
+        linear-gradient(90deg, #65a30d 0 8%, #4b5563 8% 92%, #65a30d 92% 100%)
+    }
+
+    .marking-scene:before,
+    .marking-scene:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #f8fafc
+    }
+
+    .marking-scene:before { left: 20% }
+    .marking-scene:after { right: 20% }
+
+    .road-centre-line {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 3px);
+      width: 6px;
+      background: repeating-linear-gradient(180deg, #fff 0 27px, transparent 27px 51px)
+    }
+
+    .road-demo-car {
+      position: absolute;
+      z-index: 6;
+      left: 31%;
+      bottom: 9px;
+      display: grid;
+      place-items: center;
+      width: 33px;
+      height: 54px;
+      border-radius: 10px;
+      color: white;
+      background: linear-gradient(145deg, var(--blue), var(--primary));
+      box-shadow: 0 5px 12px rgba(2, 6, 23, .4);
+      font-size: .68rem;
+      font-weight: 900
+    }
+
+    .road-demo-car:before {
+      content: "";
+      width: 21px;
+      height: 12px;
+      border-radius: 5px 5px 2px 2px;
+      background: #bae6fd
+    }
+
+    .road-arrow,
+    .road-crossing,
+    .road-island {
+      position: absolute;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .road-arrow {
+      top: 48px;
+      left: 34%;
+      color: white;
+      font-size: 4.3rem;
+      font-weight: 950;
+      transform: rotate(23deg)
+    }
+
+    .road-crossing {
+      top: 81px;
+      left: 8%;
+      right: 8%;
+      height: 61px;
+      background: repeating-linear-gradient(90deg, transparent 0 9px, white 9px 22px)
+    }
+
+    .road-island {
+      top: 43px;
+      left: calc(50% - 26px);
+      width: 52px;
+      height: 125px;
+      border: 4px solid white;
+      border-radius: 50%;
+      background: repeating-linear-gradient(135deg, #f8fafc 0 8px, #475569 8px 17px)
+    }
+
+    .road-mark-simulator[data-mark="solid"] .road-centre-line {
+      background: white
+    }
+
+    .road-mark-simulator[data-mark="merge"] .road-arrow,
+    .road-mark-simulator[data-mark="direction"] .road-arrow,
+    .road-mark-simulator[data-mark="crossing"] .road-crossing,
+    .road-mark-simulator[data-mark="island"] .road-island {
+      opacity: 1
+    }
+
+    .road-mark-simulator[data-mark="direction"] .road-arrow {
+      left: 29%;
+      transform: rotate(0deg)
+    }
+
+    .road-mark-simulator[data-mark="crossing"] .road-centre-line,
+    .road-mark-simulator[data-mark="island"] .road-centre-line {
+      opacity: .2
+    }
+
+    .road-mark-simulator[data-mark="dashed"] .road-demo-car {
+      animation: followLane 4.8s linear infinite
+    }
+
+    .road-mark-simulator[data-mark="solid"] .road-demo-car {
+      animation: respectSolidLine 4.8s ease-in-out infinite
+    }
+
+    .road-mark-simulator[data-mark="merge"] .road-demo-car {
+      animation: followMergeArrow 4.8s ease-in-out infinite
+    }
+
+    .road-mark-simulator[data-mark="direction"] .road-demo-car {
+      animation: followLane 4.8s linear infinite
+    }
+
+    @keyframes followLane {
+      from { bottom: -58px }
+      to { bottom: 230px }
+    }
+
+    @keyframes respectSolidLine {
+      0% { bottom: -58px }
+      80%, 100% { bottom: 230px; left: 31% }
+    }
+
+    @keyframes followMergeArrow {
+      0% { bottom: -58px; left: 31% }
+      45% { bottom: 72px; left: 31% }
+      100% { bottom: 230px; left: 56% }
+    }
+
+    .police-scene {
+      background:
+        linear-gradient(90deg, transparent 0 38%, #e5e7eb 38% 39%, transparent 39% 61%, #e5e7eb 61% 62%, transparent 62%),
+        linear-gradient(0deg, transparent 0 38%, #e5e7eb 38% 39%, transparent 39% 61%, #e5e7eb 61% 62%, transparent 62%),
+        #4b5563
+    }
+
+    .police-scene:before {
+      content: "";
+      position: absolute;
+      inset: 39% 39%;
+      border-radius: 10px;
+      background: #64748b
+    }
+
+    .traffic-agent {
+      position: absolute;
+      z-index: 8;
+      top: 66px;
+      left: calc(50% - 28px);
+      width: 56px;
+      height: 104px;
+      transition: transform .35s
+    }
+
+    .agent-head {
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 22px;
+      height: 22px;
+      border: 3px solid #172033;
+      border-radius: 50%;
+      background: #f2c9a5
+    }
+
+    .agent-head:before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: -8px;
+      width: 27px;
+      height: 7px;
+      border-radius: 4px;
+      background: #e2e8f0
+    }
+
+    .agent-body {
+      position: absolute;
+      top: 24px;
+      left: 17px;
+      width: 25px;
+      height: 48px;
+      border-radius: 7px 7px 3px 3px;
+      background: #e2e8f0;
+      box-shadow: inset 0 0 0 4px #1e3a5f
+    }
+
+    .agent-arm {
+      position: absolute;
+      z-index: -1;
+      top: 31px;
+      width: 47px;
+      height: 8px;
+      border-radius: 8px;
+      background: #dbeafe;
+      transform-origin: 5px 4px;
+      transition: transform .4s
+    }
+
+    .agent-arm-left { left: -25px; transform: rotate(0) }
+    .agent-arm-right { left: 35px; transform: rotate(180deg) }
+
+    .agent-leg {
+      position: absolute;
+      top: 69px;
+      width: 9px;
+      height: 35px;
+      border-radius: 0 0 5px 5px;
+      background: #172033
+    }
+
+    .agent-leg-left { left: 18px; transform: rotate(5deg) }
+    .agent-leg-right { left: 32px; transform: rotate(-5deg) }
+
+    .police-car {
+      position: absolute;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 22px;
+      border-radius: 7px;
+      color: white;
+      background: #f59e0b;
+      font-size: .62rem;
+      font-weight: 900
+    }
+
+    .police-car-horizontal { top: 99px; left: 6% }
+    .police-car-vertical { top: 9px; left: calc(50% - 18px); transform: rotate(90deg) }
+
+    .police-simulator[data-gesture="profile"] .police-car-horizontal {
+      animation: crossAgent 4s linear infinite
+    }
+
+    .police-simulator[data-gesture="profile"] .police-car-vertical {
+      animation: waitAtAgent 2s ease-in-out infinite
+    }
+
+    .police-simulator[data-gesture="stop"] .traffic-agent {
+      transform: rotateY(0deg)
+    }
+
+    .police-simulator[data-gesture="stop"] .agent-arm-left,
+    .police-simulator[data-gesture="stop"] .agent-arm-right {
+      transform: rotate(-90deg)
+    }
+
+    .police-simulator[data-gesture="stop"] .police-car-horizontal,
+    .police-simulator[data-gesture="stop"] .police-car-vertical,
+    .police-simulator[data-gesture="raised"] .police-car-horizontal,
+    .police-simulator[data-gesture="raised"] .police-car-vertical {
+      animation: waitAtAgent 1.8s ease-in-out infinite
+    }
+
+    .police-simulator[data-gesture="raised"] .agent-arm-right {
+      transform: rotate(-90deg)
+    }
+
+    .police-simulator[data-gesture="direction"] .agent-arm-right {
+      animation: directTraffic .9s ease-in-out infinite alternate
+    }
+
+    .police-simulator[data-gesture="direction"] .police-car-horizontal {
+      animation: crossAgent 3.5s linear infinite
+    }
+
+    @keyframes crossAgent {
+      from { left: -42px }
+      to { left: calc(100% + 12px) }
+    }
+
+    @keyframes waitAtAgent {
+      0%, 100% { opacity: 1 }
+      50% { opacity: .55 }
+    }
+
+    @keyframes directTraffic {
+      from { transform: rotate(180deg) }
+      to { transform: rotate(145deg) }
+    }
+
     .definition-card h3 {
       margin: 0 0 12px;
       font-size: 1.06rem;
@@ -1177,6 +1489,15 @@
 
       .motorway-simulator {
         padding: 10px
+      }
+
+      .road-mark-simulator,
+      .police-simulator {
+        padding: 10px
+      }
+
+      .chapter13-scene {
+        height: 205px
       }
 
       .motorway-scene {
@@ -3160,6 +3481,26 @@
               <li>Passage pour piétons.</li>
               <li>Débouché de cyclistes.</li>
             </ul>
+            <div class="road-mark-simulator" id="roadMarkSimulator" data-mark="dashed">
+              <div class="simulator-head">
+                <h4>Simulation des marquages</h4>
+                <div class="simulator-controls" aria-label="Choisir un marquage">
+                  <button class="active" type="button" data-mark-mode="dashed">Discontinue</button>
+                  <button type="button" data-mark-mode="solid">Continue</button>
+                  <button type="button" data-mark-mode="merge">Rabattement</button>
+                  <button type="button" data-mark-mode="crossing">Piétons</button>
+                  <button type="button" data-mark-mode="island">Îlot</button>
+                </div>
+              </div>
+              <div class="chapter13-scene marking-scene" aria-hidden="true">
+                <span class="road-centre-line"></span>
+                <span class="road-arrow">↑</span>
+                <span class="road-crossing"></span>
+                <span class="road-island"></span>
+                <span class="road-demo-car">FIARA</span>
+              </div>
+              <p class="simulator-caption" id="markingCaption">Tsipika tapaka: azo hiampitana raha malalaka sy azo antoka ny lalana.</p>
+            </div>
           </article>
           <article class="definition-card">
             <h3>POLISY NA ZANDARY — Antanan-dehibe sy ambanivohitra</h3>
@@ -3171,6 +3512,30 @@
             <p><strong>5) Hita miorirana mampiakatra sy mampidina ny tanana:</strong> mampandeha miadana.</p>
             <p><strong>6) Milaza ny lalana tokony halehan’ny mpitondra fiara:</strong>
               ny fihetsiky ny tanana no manondro raha tsy maintsy miankavia na miankavanana.</p>
+            <div class="police-simulator" id="policeSimulator" data-gesture="profile">
+              <div class="simulator-head">
+                <h4>Simulation des gestes de l’agent</h4>
+                <div class="simulator-controls" aria-label="Choisir un geste de l’agent">
+                  <button class="active" type="button" data-gesture-mode="profile">Profil</button>
+                  <button type="button" data-gesture-mode="stop">Face / dos</button>
+                  <button type="button" data-gesture-mode="raised">Main levée</button>
+                  <button type="button" data-gesture-mode="direction">Direction</button>
+                </div>
+              </div>
+              <div class="chapter13-scene police-scene" aria-hidden="true">
+                <span class="police-car police-car-horizontal">FIARA</span>
+                <span class="police-car police-car-vertical">FIARA</span>
+                <div class="traffic-agent">
+                  <span class="agent-head"></span>
+                  <span class="agent-body"></span>
+                  <span class="agent-arm agent-arm-left"></span>
+                  <span class="agent-arm agent-arm-right"></span>
+                  <span class="agent-leg agent-leg-left"></span>
+                  <span class="agent-leg agent-leg-right"></span>
+                </div>
+              </div>
+              <p class="simulator-caption" id="policeCaption">Hita miorirana (profil): afaka mandroso ny fiara avy amin’ny sisiny; ny lalana manatrika azy kosa mijanona.</p>
+            </div>
           </article>
         </div>
       </section>
@@ -3252,6 +3617,25 @@
               <li>Ivelan’ny tanàna: miloko 3 m, tsy miloko 10 m.</li>
               <li>Ligne dérivée eny amin’ny sisin-dalana: miloko 2 m, tsy miloko 4 m.</li>
             </ul>
+            <div class="road-mark-simulator" id="chapter15MarkSimulator" data-mark="solid">
+              <div class="simulator-head">
+                <h4>Animation des marquages au sol</h4>
+                <div class="simulator-controls" aria-label="Choisir un marquage du chapitre 15">
+                  <button class="active" type="button" data-chapter15-mark="solid">Interdiction</button>
+                  <button type="button" data-chapter15-mark="dashed">Discontinue</button>
+                  <button type="button" data-chapter15-mark="direction">Direction</button>
+                  <button type="button" data-chapter15-mark="merge">Rabattement</button>
+                </div>
+              </div>
+              <div class="chapter13-scene marking-scene" aria-hidden="true">
+                <span class="road-centre-line"></span>
+                <span class="road-arrow">↑</span>
+                <span class="road-demo-car">FIARA</span>
+              </div>
+              <p class="simulator-caption" id="chapter15MarkCaption">
+                Ligne continue: marika mandrara; tsy azo hiampitana na hanaovana dépassement.
+              </p>
+            </div>
           </article>
         </div>
       </section>
@@ -4083,6 +4467,70 @@
         });
       });
     });
+    function setupChapter13Simulator(selector, buttonSelector, stateAttribute, captionSelector, messages) {
+      const simulator = document.querySelector(selector);
+      const caption = document.querySelector(captionSelector);
+      simulator?.querySelectorAll(buttonSelector).forEach(button => {
+        button.addEventListener('click', () => {
+          const mode = button.dataset[stateAttribute];
+          simulator.querySelectorAll(buttonSelector).forEach(control => {
+            control.classList.toggle('active', control === button);
+          });
+          const targetAttribute = stateAttribute === 'markMode' ? 'mark' : 'gesture';
+          simulator.removeAttribute(`data-${targetAttribute}`);
+          requestAnimationFrame(() => {
+            simulator.dataset[targetAttribute] = mode;
+            if (caption) caption.textContent = messages[mode];
+          });
+        });
+      });
+    }
+    setupChapter13Simulator(
+      '#page-13 #roadMarkSimulator',
+      '[data-mark-mode]',
+      'markMode',
+      '#page-13 #markingCaption',
+      {
+        dashed: 'Tsipika tapaka: azo hiampitana raha malalaka sy azo antoka ny lalana.',
+        solid: 'Tsipika mitohy: tsy azo hiampitana na hitsahina; mijanòna ao amin’ny zotranao.',
+        merge: 'Flèche de rabattement: miverena tsikelikely amin’ny zotra tondroiny alohan’ny hifaranan’ny voie.',
+        crossing: 'Passage piéton: mampihena hafainganam-pandeha ary manome priorité ny mpandeha an-tongotra.',
+        island: 'Îlot directionnel: manasaraka sy mitarika ny fivezivezena; tsy azo lalovana ny faritra voamarika.'
+      }
+    );
+    setupChapter13Simulator(
+      '#page-13 #policeSimulator',
+      '[data-gesture-mode]',
+      'gestureMode',
+      '#page-13 #policeCaption',
+      {
+        profile: 'Hita miorirana (profil): afaka mandroso ny fiara avy amin’ny sisiny; ny lalana manatrika azy kosa mijanona.',
+        stop: 'Hita manatrika na andamosina: STOP. Tsy maintsy mijanona alohan’ny agent ny fiara rehetra voakasika.',
+        raised: 'Tanana iray atsangana: miomàna hijanona. Ireo efa tafiditra ao amin’ny sampanana ihany no manadio azy.',
+        direction: 'Tanana manondro lalana: araho ny direction asehon’ny agent, na dia hafa aza ny panneau na ny jiro.'
+      }
+    );
+    const chapter15MarkSimulator = document.querySelector('#page-15 #chapter15MarkSimulator');
+    const chapter15MarkCaption = document.querySelector('#page-15 #chapter15MarkCaption');
+    const chapter15MarkMessages = {
+      solid: 'Ligne continue: marika mandrara; tsy azo hiampitana na hanaovana dépassement.',
+      dashed: 'Ligne discontinue: azo hiampitana raha malalaka, hita tsara ary tsy manelingelina ny hafa.',
+      direction: 'Flèche directionnelle: tsy maintsy manaraka ny zotra sy ny lalana tondroin’ny flèche ny fiara.',
+      merge: 'Flèche de rabattement: manambara fa hifarana ny voie; miverena tsikelikely amin’ny zotra tondroiny.'
+    };
+    chapter15MarkSimulator?.querySelectorAll('[data-chapter15-mark]').forEach(button => {
+      button.addEventListener('click', () => {
+        const mode = button.dataset.chapter15Mark;
+        chapter15MarkSimulator.querySelectorAll('[data-chapter15-mark]').forEach(control => {
+          control.classList.toggle('active', control === button);
+        });
+        chapter15MarkSimulator.removeAttribute('data-mark');
+        requestAnimationFrame(() => {
+          chapter15MarkSimulator.dataset.mark = mode;
+          chapter15MarkCaption.textContent = chapter15MarkMessages[mode];
+        });
+      });
+    });
     const glossaryGrid = document.getElementById('glossaryGrid');
     const glossaryEntries = [];
     const glossaryKeys = new Set();
@@ -4105,7 +4553,7 @@
       const sourceTitle = section.querySelector('.lesson-head h2')?.textContent.trim() || id;
       section.querySelectorAll(':scope > .definition-content > .definition-card').forEach(card => {
         const clone = card.cloneNode(true);
-        clone.querySelector('.motorway-simulator')?.remove();
+        clone.querySelectorAll('.motorway-simulator, .road-mark-simulator, .police-simulator').forEach(simulator => simulator.remove());
         const title = clone.querySelector('h3')?.textContent.trim() || sourceTitle;
         addGlossaryEntry(title, clone, sourceTitle);
         card.querySelectorAll('p > strong:first-child, li > strong:first-child').forEach(strong => {
