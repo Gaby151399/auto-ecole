@@ -611,6 +611,120 @@
       grid-column: 1 / -1
     }
 
+    .glossary-grid {
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    .definition-source {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 9px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .03em
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 14px
+    }
+
+    .quiz-question {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface-2)
+    }
+
+    .quiz-question legend {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 0;
+      color: var(--text);
+      font-weight: 850;
+      line-height: 1.45
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      cursor: pointer
+    }
+
+    .quiz-option:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border))
+    }
+
+    .quiz-option:has(input:checked) {
+      border-color: var(--primary);
+      color: var(--text);
+      background: color-mix(in srgb, var(--primary) 9%, var(--surface))
+    }
+
+    .quiz-option input {
+      margin-top: 3px;
+      accent-color: var(--primary)
+    }
+
+    .quiz-question.correct {
+      border-color: #22c55e
+    }
+
+    .quiz-question.incorrect {
+      border-color: #ef4444
+    }
+
+    .quiz-explanation {
+      display: none;
+      margin: 11px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: .88rem
+    }
+
+    .quiz-question.correct .quiz-explanation,
+    .quiz-question.incorrect .quiz-explanation {
+      display: block
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px
+    }
+
+    .quiz-result {
+      flex: 1 1 260px;
+      color: var(--text);
+      font-weight: 850
+    }
+
+    .quiz-actions .btn-ghost {
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border)
+    }
+
     .definition-card h3 {
       margin: 0 0 12px;
       font-size: 1.06rem;
@@ -1013,6 +1127,8 @@
         class="nav-link"><span>24</span>Pejy 24</a><a href="#page-25" class="nav-link"><span>25</span>Pejy 25</a><a
         href="#page-26" class="nav-link"><span>26</span>Pejy 26</a><a href="#page-27"
         class="nav-link"><span>27</span>Pejy 27</a><a href="#page-A" class="nav-link"><span>+</span>Annexe permis</a>
+      <a href="#definitions" class="nav-link"><span>≡</span>Définitions rehetra</a>
+      <a href="#quiz" class="nav-link"><span>?</span>Quiz fanomanana examen</a>
     </aside>
     <main>
       <section class="hero" id="fandraisana">
@@ -3538,6 +3654,37 @@
         </div>
       </section>
 
+      <section class="lesson reveal" id="definitions">
+        <header class="lesson-head">
+          <div class="page-badge">≡</div>
+          <div>
+            <span class="kicker">Rakibolana</span>
+            <h2>Définitions rehetra</h2>
+            <p>Ny famaritana rehetra efa hita ato amin’ny boky, voalamina araka ny abidy.</p>
+          </div>
+        </header>
+        <div class="definition-content glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <section class="lesson reveal" id="quiz">
+        <header class="lesson-head">
+          <div class="page-badge">?</div>
+          <div>
+            <span class="kicker">Fanomanana examen</span>
+            <h2>Quiz révision</h2>
+            <p>Fanontaniana mifototra amin’ireo lesona efa hita ato amin’ny plateforme.</p>
+          </div>
+        </header>
+        <form id="quizForm">
+          <div class="quiz-list" id="quizList"></div>
+          <div class="quiz-actions">
+            <button class="btn btn-light" type="submit">Hamarino ny valiny</button>
+            <button class="btn btn-ghost" id="resetQuiz" type="button">Avereno</button>
+            <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+
       <footer class="footer">
         Auto-école Madagascar — Lesona 27 pejy · Pictogrammes réglementaires :
         <a href="https://equipementsdelaroute.cerema.fr/signaux-au-format-svg-a654.html" target="_blank"
@@ -3579,6 +3726,192 @@
       image.decoding = 'async';
       visual.replaceChildren(image);
     });
+    const glossaryGrid = document.getElementById('glossaryGrid');
+    const glossaryEntries = [];
+    const glossaryKeys = new Set();
+    function addGlossaryEntry(title, content, sourceTitle) {
+      const cleanTitle = title.replace(/[:.\s]+$/, '').trim();
+      const key = `${cleanTitle.toLocaleLowerCase()}|${content.textContent.trim().toLocaleLowerCase()}`;
+      if (!cleanTitle || !content.textContent.trim() || glossaryKeys.has(key)) return;
+      glossaryKeys.add(key);
+      const source = document.createElement('span');
+      source.className = 'definition-source';
+      source.textContent = sourceTitle;
+      content.insertBefore(source, content.firstChild);
+      glossaryEntries.push({ title: cleanTitle.toLocaleLowerCase(), clone: content });
+    }
+    document.querySelectorAll('main section.lesson').forEach(section => {
+      const id = section.id;
+      const pageNumber = Number(id.replace('page-', ''));
+      const isDefinitionPage = (Number.isFinite(pageNumber) && pageNumber >= 8) || id === 'page-A';
+      if (!isDefinitionPage) return;
+      const sourceTitle = section.querySelector('.lesson-head h2')?.textContent.trim() || id;
+      section.querySelectorAll(':scope > .definition-content > .definition-card').forEach(card => {
+        const clone = card.cloneNode(true);
+        const title = clone.querySelector('h3')?.textContent.trim() || sourceTitle;
+        addGlossaryEntry(title, clone, sourceTitle);
+        card.querySelectorAll('p > strong:first-child, li > strong:first-child').forEach(strong => {
+          const term = strong.textContent.trim();
+          const parent = strong.parentElement;
+          const parentCopy = parent.cloneNode(true);
+          parentCopy.querySelector('strong:first-child')?.remove();
+          const article = document.createElement('article');
+          article.className = 'definition-card';
+          const heading = document.createElement('h3');
+          heading.textContent = term.replace(/[:.\s]+$/, '');
+          article.appendChild(heading);
+          if (parentCopy.textContent.replace(/^[:\s]+/, '').trim()) {
+            if (parentCopy.firstChild?.nodeType === Node.TEXT_NODE) {
+              parentCopy.firstChild.nodeValue = parentCopy.firstChild.nodeValue.replace(/^[:\s]+/, '');
+            }
+            article.appendChild(parentCopy);
+          } else {
+            let sibling = parent.nextElementSibling;
+            while (sibling && !sibling.matches('h3')) {
+              if (sibling.matches('p, ul, ol')) article.appendChild(sibling.cloneNode(true));
+              if (!sibling.matches('p')) break;
+              sibling = sibling.nextElementSibling;
+            }
+          }
+          addGlossaryEntry(term, article, sourceTitle);
+        });
+      });
+    });
+    glossaryEntries
+      .sort((a, b) => a.title.localeCompare(b.title, 'fr'))
+      .forEach(entry => glossaryGrid.appendChild(entry.clone));
+    const quizQuestions = [
+      {
+        question: 'Inona no tsy maintsy atao manoloana ny panneau STOP?',
+        options: ['Mampihena vitesse fotsiny', 'Mijanona tanteraka ary manome priorité', 'Mandalo raha tsy misy polisy'],
+        answer: 1,
+        explanation: 'STOP dia mitaky fijanonana tanteraka sy fanomezana priorité amin’ny fiara avy ankavia sy ankavanana.'
+      },
+      {
+        question: 'Raha tsy misy panneau na feu amin’ny sampanana, priorité inona no ampiharina?',
+        options: ['Priorité à droite', 'Priorité à gauche foana', 'Ny fiara lehibe no mandeha aloha'],
+        answer: 0,
+        explanation: 'Araka ny lesona, priorité à droite no ampiharina raha tsy misy famantarana hafa.'
+      },
+      {
+        question: 'Inona no dikan’ny feu rouge?',
+        options: ['Mandeha moramora', 'Mijanona', 'Mandeha raha miodina ankavanana'],
+        answer: 1,
+        explanation: 'Ny feu rouge dia manery ny mpamily hijanona.'
+      },
+      {
+        question: 'Inona ny Permis B?',
+        options: ['Taratasy ahafahana mitondra fiara maivana', 'Assurance ho an’ny fiara', 'Taratasy visite technique'],
+        answer: 0,
+        explanation: 'Ny Permis B dia fahazoan-dalana hamily fiara maivana sy fiara particulier araka ny fepetra voalaza.'
+      },
+      {
+        question: 'Inona no atao hoe carte grise?',
+        options: ['Certificat d’immatriculation misy ny mombamomba ny fiara sy ny tompony', 'Fahazoan-dalana hamily', 'Taratasy fanamarinana ny mpandeha'],
+        answer: 0,
+        explanation: 'Ny carte grise dia certificat d’immatriculation ho an’ny fiara.'
+      },
+      {
+        question: 'Inona avy no isan’ny zavatra jerena amin’ny visite technique?',
+        options: ['Frein, direction, jiro, kodiarana, moteur ary chassis', 'Loko sy haingon’ny fiara ihany', 'Radio sy climatisation ihany'],
+        answer: 0,
+        explanation: 'Ny visite technique dia manamarina ireo singa fiarovana sy ara-teknika lehibe amin’ny fiara.'
+      },
+      {
+        question: 'Inona no andraikitry ny assurance automobile?',
+        options: ['Miantoka ny responsabilité civile sy garanties voafaritra', 'Manolo ny permis de conduire', 'Manome priorité eny an-dalana'],
+        answer: 0,
+        explanation: 'Ny assurance dia contrat miantoka ny responsabilité civile sy ireo garanties fanampiny voafaritra.'
+      },
+      {
+        question: 'Raha misy accident corporel, inona no tokony hatao?',
+        options: ['Miaro ny toerana, mampandre vonjy ary manampy tsy mampidi-doza', 'Mandao haingana ny toerana', 'Manetsika avy hatrany ny olona maratra rehetra'],
+        answer: 0,
+        explanation: 'Arovy ny toerana, antsoy ny vonjy ary aza manao fihetsika mety hampitombo ny ratra.'
+      },
+      {
+        question: 'Raha mirehitra ny fiara, inona no fitaovana mety ampiasaina?',
+        options: ['Extincteur, vovoka na fasika', 'Rano foana na inona na inona afo', 'Solika'],
+        answer: 0,
+        explanation: 'Ny lesona dia manoro extincteur, vovoka na fasika ary mampitandrina amin’ny fampiasana rano.'
+      },
+      {
+        question: 'Inona no dikan’ny panneau boribory mena misy isa 50?',
+        options: ['Vitesse minimale 50 km/h', 'Vitesse maximale 50 km/h', 'Parking afaka 50 m'],
+        answer: 1,
+        explanation: 'Panneau B14 misy 50 dia mametra ny hafainganam-pandeha ambony indrindra ho 50 km/h.'
+      },
+      {
+        question: 'Amin’ny ankapobeny, inona no asehon’ny panneau boribory manga?',
+        options: ['Obligation', 'Danger', 'Interdiction rehetra'],
+        answer: 0,
+        explanation: 'Ny panneaux boribory manga dia manambara obligation na lalana tsy maintsy arahina.'
+      },
+      {
+        question: 'Amin’ny ankapobeny, inona no asehon’ny panneau telozoro misy sisiny mena?',
+        options: ['Danger', 'Parking', 'Fin d’interdiction'],
+        answer: 0,
+        explanation: 'Ny panneau telozoro misy sisiny mena dia mampitandrina loza eo aloha.'
+      }
+    ];
+    const quizList = document.getElementById('quizList');
+    const quizForm = document.getElementById('quizForm');
+    const quizResult = document.getElementById('quizResult');
+    const resetQuiz = document.getElementById('resetQuiz');
+    function renderQuiz() {
+      quizList.replaceChildren();
+      quizResult.textContent = '';
+      quizQuestions.forEach((item, questionIndex) => {
+        const fieldset = document.createElement('fieldset');
+        fieldset.className = 'quiz-question';
+        const legend = document.createElement('legend');
+        legend.textContent = `${questionIndex + 1}. ${item.question}`;
+        const options = document.createElement('div');
+        options.className = 'quiz-options';
+        item.options.forEach((option, optionIndex) => {
+          const label = document.createElement('label');
+          label.className = 'quiz-option';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = `quiz-${questionIndex}`;
+          input.value = optionIndex;
+          const text = document.createElement('span');
+          text.textContent = option;
+          label.append(input, text);
+          options.appendChild(label);
+        });
+        const explanation = document.createElement('p');
+        explanation.className = 'quiz-explanation';
+        explanation.textContent = item.explanation;
+        fieldset.append(legend, options, explanation);
+        quizList.appendChild(fieldset);
+      });
+    }
+    quizForm.addEventListener('submit', event => {
+      event.preventDefault();
+      let score = 0;
+      let answered = 0;
+      quizQuestions.forEach((item, index) => {
+        const fieldset = quizList.children[index];
+        const selected = quizForm.elements[`quiz-${index}`].value;
+        fieldset.classList.remove('correct', 'incorrect');
+        if (selected !== '') {
+          answered++;
+          const correct = Number(selected) === item.answer;
+          fieldset.classList.add(correct ? 'correct' : 'incorrect');
+          if (correct) score++;
+        } else {
+          fieldset.classList.add('incorrect');
+        }
+      });
+      quizResult.textContent = `Valiny: ${score}/${quizQuestions.length} — ${answered}/${quizQuestions.length} voavaly`;
+      quizResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    resetQuiz.addEventListener('click', () => {
+      renderQuiz();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    renderQuiz();
     links.forEach(a => {
       const href = a.getAttribute('href');
       if (!href.startsWith('#page-')) return;
