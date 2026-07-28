@@ -1,0 +1,3427 @@
+<!doctype html>
+<html lang="mg">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="Fianarana auto-école eto Madagasikara amin'ny teny Malagasy, définitions complètes et panneaux illustrés.">
+  <title>Auto-école Madagascar — Définitions complètes et panneaux</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #fff;
+      --surface-2: #f8fbfd;
+      --text: #172033;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-2: #14b8a6;
+      --blue: #2563eb;
+      --amber: #f59e0b;
+      --red: #dc2626;
+      --green: #16a34a;
+      --border: #dbe4ee;
+      --shadow: 0 14px 38px rgba(15, 23, 42, .10);
+      --radius: 22px;
+      --side: 285px;
+    }
+
+    body.dark {
+      --bg: #08111f;
+      --surface: #111c2f;
+      --surface-2: #0d1829;
+      --text: #eef5ff;
+      --muted: #a8b5c8;
+      --primary: #2dd4bf;
+      --primary-2: #5eead4;
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --green: #4ade80;
+      --border: #26364d;
+      --shadow: 0 18px 44px rgba(0, 0, 0, .32);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth
+    }
+
+    html {
+      scroll-padding-top: 82px
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0 0, rgba(20, 184, 166, .12), transparent 30rem),
+        radial-gradient(circle at 100% 10%, rgba(37, 99, 235, .10), transparent 32rem),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .progress {
+      position: fixed;
+      z-index: 300;
+      inset: 0 auto auto 0;
+      height: 4px;
+      width: 0;
+      background: linear-gradient(90deg, var(--amber), var(--primary-2), var(--blue))
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 68px;
+      padding: 10px clamp(10px, 3vw, 34px);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 46px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--blue));
+      font-weight: 950
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      line-height: 1.15;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.1rem
+    }
+
+    #menuBtn {
+      display: none
+    }
+
+    .layout {
+      width: min(1540px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: var(--side) minmax(0, 1fr);
+      gap: 24px;
+      padding: 22px clamp(10px, 3vw, 34px) 64px
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      height: calc(100vh - 108px);
+      overflow: auto;
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scrollbar-width: thin
+    }
+
+    .sidebar-title {
+      margin: 3px 8px 12px;
+      color: var(--muted);
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .12em
+    }
+
+    .nav-link {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 9px;
+      align-items: center;
+      padding: 9px 10px;
+      margin: 3px 0;
+      border-radius: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .84rem;
+      font-weight: 750;
+      line-height: 1.25
+    }
+
+    .nav-link span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 13%, transparent);
+      font-size: .72rem;
+      font-weight: 950
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--text)
+    }
+
+    main {
+      min-width: 0
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 62px);
+      border-radius: 30px;
+      color: white;
+      background: linear-gradient(128deg, rgba(8, 47, 73, .98), rgba(15, 118, 110, .94));
+      box-shadow: var(--shadow)
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border: 44px solid rgba(255, 255, 255, .06);
+      border-radius: 50%;
+      right: -110px;
+      top: -120px
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .10);
+      font-size: .77rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 1;
+      margin: 17px 0 13px;
+      max-width: 940px;
+      font-size: clamp(2rem, 5vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: -.055em
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(.96rem, 1.7vw, 1.12rem)
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .btn-light {
+      background: white;
+      color: #0e514c
+    }
+
+    .btn-ghost {
+      color: white;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .22)
+    }
+
+    .notice {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 5px solid var(--amber);
+      border-radius: 15px;
+      background: color-mix(in srgb, var(--amber) 10%, var(--surface));
+      color: var(--muted);
+      font-size: .91rem
+    }
+
+    .lesson {
+      margin-top: 18px;
+      padding: clamp(18px, 3vw, 32px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .5s ease
+    }
+
+    .lesson.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .lesson-head {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 20px
+    }
+
+    .page-badge {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--blue));
+      font-weight: 950
+    }
+
+    .kicker {
+      color: var(--primary);
+      font-size: .74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em
+    }
+
+    .lesson h2 {
+      margin: 2px 0 5px;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      line-height: 1.18;
+      letter-spacing: -.03em
+    }
+
+    .lesson-head p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    /* Sign pages */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .sign-card {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 15px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface-2)
+    }
+
+    .sign-visual {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center
+    }
+
+    .sign-svg {
+      display: block;
+      width: 82px;
+      height: 82px;
+      filter: drop-shadow(0 7px 8px rgba(15, 23, 42, .13))
+    }
+
+    .sign-image {
+      display: block;
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      filter: drop-shadow(0 7px 8px rgba(15, 23, 42, .13))
+    }
+
+    .sign-copy h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+      line-height: 1.3
+    }
+
+    .sign-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.45
+    }
+
+    /* Definition pages */
+    .definition-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .definition-card {
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface-2)
+    }
+
+    .definition-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.06rem;
+      color: var(--text)
+    }
+
+    .definition-card p {
+      margin: 0 0 11px;
+      color: var(--muted)
+    }
+
+    .text-list {
+      margin: 0 0 12px;
+      padding-left: 21px;
+      color: var(--muted)
+    }
+
+    .text-list li {
+      margin: 7px 0;
+      padding-left: 2px
+    }
+
+    .numbered-list {
+      margin: 0;
+      padding-left: 23px;
+      color: var(--muted)
+    }
+
+    .numbered-list li {
+      margin: 8px 0
+    }
+
+    .formula {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-weight: 800;
+      color: var(--primary) !important
+    }
+
+    .signal-table {
+      display: grid;
+      gap: 9px
+    }
+
+    .signal-table>div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted)
+    }
+
+    .lamp {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, .25)
+    }
+
+    .lamp.red {
+      background: #ef4444
+    }
+
+    .lamp.yellow {
+      background: #facc15
+    }
+
+    .lamp.green {
+      background: #22c55e
+    }
+
+    .priority-table,
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem
+    }
+
+    .priority-table th,
+    .priority-table td,
+    .compare-table th,
+    .compare-table td {
+      padding: 10px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left
+    }
+
+    .priority-table th,
+    .compare-table th {
+      background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+      color: var(--text)
+    }
+
+    .priority-table td,
+    .compare-table td {
+      color: var(--muted)
+    }
+
+    .footer {
+      padding: 24px 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .84rem
+    }
+
+    .overlay {
+      display: none
+    }
+
+    @media(max-width:980px) {
+
+      .sign-grid,
+      .definition-content {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media(max-width:900px) {
+      #menuBtn {
+        display: grid;
+        place-items: center
+      }
+
+      .layout {
+        display: block;
+        padding: 10px 8px 45px
+      }
+
+      .sidebar {
+        position: fixed;
+        z-index: 220;
+        top: 76px;
+        left: 8px;
+        bottom: 8px;
+        width: min(320px, calc(100vw - 16px));
+        height: auto;
+        transform: translateX(calc(-100% - 20px));
+        transition: .28s ease
+      }
+
+      .sidebar.open {
+        transform: none
+      }
+
+      .overlay {
+        position: fixed;
+        z-index: 210;
+        inset: 68px 0 0;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        background: rgba(2, 6, 23, .5);
+        transition: .25s
+      }
+
+      .overlay.open {
+        visibility: visible;
+        opacity: 1
+      }
+    }
+
+    @media(max-width:680px) {
+      .brand small {
+        display: none
+      }
+
+      .brand h1 {
+        font-size: .88rem
+      }
+
+      .hero {
+        padding: 25px 17px;
+        border-radius: 22px
+      }
+
+      .hero h2 {
+        font-size: clamp(2rem, 10vw, 2.65rem)
+      }
+
+      .hero-actions {
+        display: grid
+      }
+
+      .btn {
+        width: 100%
+      }
+
+      .lesson {
+        padding: 17px 12px;
+        border-radius: 18px;
+        margin-top: 14px
+      }
+
+      .lesson-head {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 16px
+      }
+
+      .page-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        font-size: .84rem
+      }
+
+      .lesson h2 {
+        font-size: 1.3rem
+      }
+
+      .lesson-head p {
+        font-size: .88rem
+      }
+
+      .sign-card {
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 11px;
+        padding: 13px
+      }
+
+      .sign-visual {
+        width: 70px;
+        height: 70px
+      }
+
+      .sign-svg {
+        width: 66px;
+        height: 66px
+      }
+
+      .sign-copy h3 {
+        font-size: .94rem
+      }
+
+      .sign-copy p {
+        font-size: .82rem
+      }
+
+      .definition-card {
+        padding: 14px;
+        border-radius: 15px
+      }
+
+      .definition-card p,
+      .text-list,
+      .numbered-list {
+        font-size: .89rem;
+        line-height: 1.55
+      }
+
+      .priority-table,
+      .priority-table tbody,
+      .priority-table tr,
+      .priority-table th,
+      .priority-table td,
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table th,
+      .compare-table td {
+        display: block;
+        width: 100%
+      }
+
+      .priority-table tr,
+      .compare-table tr {
+        border-bottom: 1px solid var(--border)
+      }
+
+      .priority-table th,
+      .priority-table td,
+      .compare-table th,
+      .compare-table td {
+        border: 0;
+        padding: 8px 10px
+      }
+
+      .priority-table th,
+      .compare-table th {
+        font-size: .84rem
+      }
+
+      .topbar {
+        gap: 7px;
+        padding-inline: 7px
+      }
+
+      .brand-mark,
+      .icon-btn {
+        width: 41px;
+        height: 41px;
+        flex-basis: 41px
+      }
+    }
+
+    @media(max-width:390px) {
+      .sign-card {
+        grid-template-columns: 62px minmax(0, 1fr);
+        padding: 11px
+      }
+
+      .sign-visual {
+        width: 62px;
+        height: 62px
+      }
+
+      .sign-svg {
+        width: 58px;
+        height: 58px
+      }
+    }
+
+    @media print {
+
+      .topbar,
+      .sidebar,
+      .overlay,
+      .progress,
+      .hero-actions {
+        display: none !important
+      }
+
+      body {
+        background: white;
+        color: black
+      }
+
+      .layout {
+        display: block;
+        padding: 0
+      }
+
+      .hero,
+      .lesson,
+      .definition-card,
+      .sign-card {
+        box-shadow: none;
+        break-inside: avoid
+      }
+
+      .lesson {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Sokafy ny menu">☰</button>
+    <div class="brand">
+      <div class="brand-mark">MG</div>
+      <div>
+        <h1>Auto-école Madagascar</h1><small>Définitions complètes · Panneaux illustrés</small>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Ovay ny endrika">☾</button>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">Pejy rehetra</div>
+      <a href="#fandraisana" class="nav-link active"><span>00</span>Fandraisana</a>
+      <a href="#page-1" class="nav-link"><span>1</span>Pejy 1</a><a href="#page-2" class="nav-link"><span>2</span>Pejy
+        2</a><a href="#page-3" class="nav-link"><span>3</span>Pejy 3</a><a href="#page-4"
+        class="nav-link"><span>4</span>Pejy 4</a><a href="#page-5" class="nav-link"><span>5</span>Pejy 5</a><a
+        href="#page-6" class="nav-link"><span>6</span>Pejy 6</a><a href="#page-7" class="nav-link"><span>7</span>Pejy
+        7</a><a href="#page-8" class="nav-link"><span>8</span>Pejy 8</a><a href="#page-9"
+        class="nav-link"><span>9</span>Pejy 9</a><a href="#page-10" class="nav-link"><span>10</span>Pejy 10</a><a
+        href="#page-11" class="nav-link"><span>11</span>Pejy 11</a><a href="#page-12"
+        class="nav-link"><span>12</span>Pejy 12</a><a href="#page-13" class="nav-link"><span>13</span>Pejy 13</a><a
+        href="#page-14" class="nav-link"><span>14</span>Pejy 14</a><a href="#page-15"
+        class="nav-link"><span>15</span>Pejy 15</a><a href="#page-16" class="nav-link"><span>16</span>Pejy 16</a><a
+        href="#page-17" class="nav-link"><span>17</span>Pejy 17</a><a href="#page-18"
+        class="nav-link"><span>18</span>Pejy 18</a><a href="#page-19" class="nav-link"><span>19</span>Pejy 19</a><a
+        href="#page-20" class="nav-link"><span>20</span>Pejy 20</a><a href="#page-21"
+        class="nav-link"><span>21</span>Pejy 21</a><a href="#page-22" class="nav-link"><span>22</span>Pejy 22</a><a
+        href="#page-23" class="nav-link"><span>23</span>Pejy 23</a><a href="#page-24"
+        class="nav-link"><span>24</span>Pejy 24</a><a href="#page-25" class="nav-link"><span>25</span>Pejy 25</a><a
+        href="#page-26" class="nav-link"><span>26</span>Pejy 26</a><a href="#page-27"
+        class="nav-link"><span>27</span>Pejy 27</a><a href="#page-A" class="nav-link"><span>+</span>Annexe permis</a>
+    </aside>
+    <main>
+      <section class="hero" id="fandraisana">
+        <span class="badge">🇲🇬 Boky manontolo</span>
+        <h2>Fianarana auto-école amin’ny teny Malagasy</h2>
+        <p>
+          Format mitovy amin’ny version teo aloha, saingy nohavaozina:
+          ny famaritana dia feno kokoa ary ny panneaux rehetra dia manana
+          icône tena mitovy endrika amin’ny panneau, fa tsy kisary check.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#page-1">Jereo ny panneaux →</a>
+          <a class="btn btn-ghost" href="#page-8">Jereo ny définitions</a>
+          <button class="btn btn-ghost" onclick="window.print()">⎙ Print / PDF</button>
+        </div>
+      </section>
+      <div class="notice">
+        <strong>Fanamarihana:</strong> ny votoaty dia voalamina araka ny captures.
+        Ny sandan’ny lamandy, vitesse, faharetan’ny visite ary fepetra sasany ao amin’ny boky
+        dia mety efa niova; ny lalàna sy famantarana ofisialy manan-kery no arahina.
+      </div>
+
+      <section class="lesson reveal" id="page-1">
+        <header class="lesson-head">
+          <div class="page-badge">1</div>
+          <div>
+            <span class="kicker">Pejy 1</span>
+            <h2>PANNEAU DE DANGER</h2>
+            <p>Panneaux telozoro misy sisiny mena mampitandrina loza eo aloha.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiholahana an-kavanana mampidi-doza">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↱</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiholahana an-kavanana mampidi-doza</h3>
+              <p>Virage à droite dangereux</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiholahana an-kavia mampidi-doza">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↰</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiholahana an-kavia mampidi-doza</h3>
+              <p>Virage à gauche dangereux</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiholahana maromaro mampidi-doza ka ny voalohany mian-kavanana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↝</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiholahana maromaro mampidi-doza ka ny voalohany mian-kavanana</h3>
+              <p>Succession de virages, le premier à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiholahana maromaro mampidi-doza ka ny voalohany mian-kavia">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↜</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiholahana maromaro mampidi-doza ka ny voalohany mian-kavia</h3>
+              <p>Succession de virages, le premier à gauche</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalan-dehibe miha-tery ny andaniny roa">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">&gt;&lt;</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalan-dehibe miha-tery ny andaniny roa</h3>
+              <p>Chaussée rétrécie des deux côtés</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalan-dehibe miha-tery ny ankavanana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">|&lt;</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalan-dehibe miha-tery ny ankavanana</h3>
+              <p>Chaussée rétrécie par la droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalan-dehibe miha-tery ny ankavia">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">&gt;|</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalan-dehibe miha-tery ny ankavia</h3>
+              <p>Chaussée rétrécie par la gauche</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiholahana maro tsy misy fifarany">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">∿</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiholahana maro tsy misy fifarany</h3>
+              <p>Succession de plusieurs virages</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana mikitoantoana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">⌁</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana mikitoantoana</h3>
+              <p>Chaussée avec dos d’âne ou cassis</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana malama noho ny fotaka">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">≈</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana malama noho ny fotaka</h3>
+              <p>Chaussée glissante temporairement à cause de la boue</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana malama mandava-taona">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">≋</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana malama mandava-taona</h3>
+              <p>Chaussée glissante en permanence</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Misy fanamboarana lalana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">⚒</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Misy fanamboarana lalana</h3>
+              <p>Travaux sur la chaussée</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tetezana miaka-midina">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">⌒</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tetezana miaka-midina</h3>
+              <p>Pont mobile ou bac</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana ahitana ankizy manapaka matetika">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">ANKIZY</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana ahitana ankizy manapaka matetika</h3>
+              <p>Endroit fréquenté par des enfants</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana fanapahan’ny mpandeha an-tongotra">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">PIÉTON</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana fanapahan’ny mpandeha an-tongotra</h3>
+              <p>Passage pour piéton</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana fanapahan’ny biby fiompy matetika">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">BIBY</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana fanapahan’ny biby fiompy matetika</h3>
+              <p>Passage pour les animaux domestiques</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Takela-by milaza loza maro samihafa">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">!</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Takela-by milaza loza maro samihafa</h3>
+              <p>Danger</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fidinana-be 10% mampidi-doza">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">10%</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fidinana-be 10% mampidi-doza</h3>
+              <p>Descente dangereuse, pente de 10%</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-2">
+        <header class="lesson-head">
+          <div class="page-badge">2</div>
+          <div>
+            <span class="kicker">Pejy 2</span>
+            <h2>Panneaux de danger sy panneaux d’intersection</h2>
+            <p>Fitohizan’ny panneaux de danger sy famantarana mialoha ny intersection.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Jiro telo soratra mandamina ny fifamoivoizana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">FEU</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Jiro telo soratra mandamina ny fifamoivoizana</h3>
+              <p>Feux tricolores</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana azo hifanenana mampidi-doza">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↕</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana azo hifanenana mampidi-doza</h3>
+              <p>Circulation à double sens dangereuse</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana ahitana tany na vato mihotsoka">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">VATO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana ahitana tany na vato mihotsoka</h3>
+              <p>Risque de chute de pierres ou éboulements</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana ahitana vato-kely mifafy">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">GRAV.</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana ahitana vato-kely mifafy</h3>
+              <p>Risque de projection de gravillons</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana miafara amin’ny rano na hantsana">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">RANO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana miafara amin’ny rano na hantsana</h3>
+              <p>Débouché sur un quai ou une berge</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana ahitana bisikileta matetika">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">VELO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana ahitana bisikileta matetika</h3>
+              <p>Débouché de cyclistes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana mifanapaka amin’ny fiara-manidina mampidi-doza afaka 200 m">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">AVION</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana mifanapaka amin’ny fiara-manidina mampidi-doza afaka 200 m</h3>
+              <p>Proximité d’un aérodrome dangereux à 200 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalan-kely roa mifanapaka ka ny havanana no mandeha mialoha">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">✕</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalan-kely roa mifanapaka ka ny havanana no mandeha mialoha</h3>
+              <p>Intersection de deux routes secondaires, priorité à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana lehibe mifanapaka amin’ny lalana kely, ka ny lalana lehibe no mandeha mialoha">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">┼</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana lehibe mifanapaka amin’ny lalana kely, ka ny lalana lehibe no mandeha mialoha</h3>
+              <p>Intersection d’une route à grande circulation avec une route secondaire</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Rehefa afaka 150 m dia mahita balise de priorité">
+                <polygon points="3,8 97,8 50,96" fill="#dc2626" />
+                <polygon points="15,18 85,18 50,82" fill="#ffffff" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Rehefa afaka 150 m dia mahita balise de priorité</h3>
+              <p>Panneau annonçant une balise de priorité à 150 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Rehefa afaka 150 m dia mahita takela-by STOP">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">STOP</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Rehefa afaka 150 m dia mahita takela-by STOP</h3>
+              <p>Panneau annonçant un STOP à 150 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Ny lalana mivily ankavanana manana priorité">
+                <polygon points="50,2 98,50 50,98 2,50" fill="#111827" />
+                <polygon points="50,9 91,50 50,91 9,50" fill="#ffffff" />
+                <polygon points="50,18 82,50 50,82 18,50" fill="#facc15" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Ny lalana mivily ankavanana manana priorité</h3>
+              <p>La route tourne à droite : on a la priorité</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Ny lalana mivily ankavia manana priorité">
+                <polygon points="50,2 98,50 50,98 2,50" fill="#111827" />
+                <polygon points="50,9 91,50 50,91 9,50" fill="#ffffff" />
+                <polygon points="50,18 82,50 50,82 18,50" fill="#facc15" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Ny lalana mivily ankavia manana priorité</h3>
+              <p>La route tourne à gauche : on a la priorité</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-3">
+        <header class="lesson-head">
+          <div class="page-badge">3</div>
+          <div>
+            <span class="kicker">Pejy 3</span>
+            <h2>Priorité sy passage à niveau</h2>
+            <p>STOP, Cédez le passage, route prioritaire ary famantarana lalam-by.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalan-kely roa mifanapaka mampidi-doza ka ny ankavanana no mandeha aloha">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">✕</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalan-kely roa mifanapaka mampidi-doza ka ny ankavanana no mandeha aloha</h3>
+              <p>Intersection de deux routes secondaires dangereuses, priorité à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana lehibe mifampaka mampidi-doza ka ny ankavanana no mandeha aloha">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">┼</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana lehibe mifampaka mampidi-doza ka ny ankavanana no mandeha aloha</h3>
+              <p>Intersection de deux routes à grande circulation dangereuses, priorité à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy mandefitra, manome lalana">
+                <polygon points="3,8 97,8 50,96" fill="#dc2626" />
+                <polygon points="15,18 85,18 50,82" fill="#ffffff" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy mandefitra, manome lalana</h3>
+              <p>Panneau : cédez le passage</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy mijanona manoloana lalana ary manome priorité">
+                <polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" fill="#dc2626" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="900"
+                  fill="#fff">STOP</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy mijanona manoloana lalana ary manome priorité</h3>
+              <p>Panneau STOP</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiandohan’ny lalana manam-pahefana">
+                <polygon points="50,2 98,50 50,98 2,50" fill="#111827" />
+                <polygon points="50,9 91,50 50,91 9,50" fill="#ffffff" />
+                <polygon points="50,18 82,50 50,82 18,50" fill="#facc15" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiandohan’ny lalana manam-pahefana</h3>
+              <p>Début d’une route prioritaire</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny lalana manam-pahefana">
+                <polygon points="50,2 98,50 50,98 2,50" fill="#111827" />
+                <polygon points="50,9 91,50 50,91 9,50" fill="#ffffff" />
+                <polygon points="50,18 82,50 50,82 18,50" fill="#facc15" />
+                <line x1="18" y1="82" x2="82" y2="18" stroke="#111827" stroke-width="9" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny lalana manam-pahefana</h3>
+              <p>Fin d’une route prioritaire</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalam-by misy mpiambina">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">BARR.</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalam-by misy mpiambina</h3>
+              <p>Passage à niveau gardé</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalam-by tsy misy mpiambina">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">TRAIN</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalam-by tsy misy mpiambina</h3>
+              <p>Passage à niveau non gardé</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalam-by misy mpiambina miaraka amin’ny signal automatique">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">AUTO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalam-by misy mpiambina miaraka amin’ny signal automatique</h3>
+              <p>Passage à niveau gardé avec signal automatique</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalam-by tsy misy mpiambina miaraka amin’ny signal automatique">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">AUTO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalam-by tsy misy mpiambina miaraka amin’ny signal automatique</h3>
+              <p>Passage à niveau non gardé avec signal automatique</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Panneau de position eo amin’ny voie ferrée unique">
+                <line x1="16" y1="20" x2="84" y2="80" stroke="#dc2626" stroke-width="8" />
+                <line x1="84" y1="20" x2="16" y2="80" stroke="#dc2626" stroke-width="8" />
+                <line x1="25" y1="12" x2="25" y2="88" stroke="#ffffff" stroke-width="2" />
+                <line x1="75" y1="12" x2="75" y2="88" stroke="#ffffff" stroke-width="2" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Panneau de position eo amin’ny voie ferrée unique</h3>
+              <p>Panneau de position à voie ferrée unique</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Balise 150 m alohan’ny passage à niveau">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">150</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Balise 150 m alohan’ny passage à niveau</h3>
+              <p>Balise à 150 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Balise 100 m alohan’ny passage à niveau">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">100</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Balise 100 m alohan’ny passage à niveau</h3>
+              <p>Balise à 100 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Balise 50 m alohan’ny passage à niveau">
+                <polygon points="50,3 97,92 3,92" fill="#dc2626" />
+                <polygon points="50,14 86,84 14,84" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">50</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Balise 50 m alohan’ny passage à niveau</h3>
+              <p>Balise à 50 m</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-4">
+        <header class="lesson-head">
+          <div class="page-badge">4</div>
+          <div>
+            <span class="kicker">Pejy 4</span>
+            <h2>PANNEAUX D’INTERDICTION</h2>
+            <p>Panneaux boribory misy sisiny mena: fandrarana na fidirana voarara.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo aleha fa azo hiverenana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <rect x="18" y="42" width="64" height="16" rx="4" fill="#ffffff" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo aleha fa azo hiverenana</h3>
+              <p>Sens interdit</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo aleha sady tsy azo hiverenana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827"></text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo aleha sady tsy azo hiverenana</h3>
+              <p>Circulation interdite dans les deux sens</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo atao ny mivily an-kavia">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↰</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo atao ny mivily an-kavia</h3>
+              <p>Interdiction de tourner à gauche</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo atao ny mivily an-kavanana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↱</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo atao ny mivily an-kavanana</h3>
+              <p>Interdiction de tourner à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo atao ny miverin-dalana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↶</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo atao ny miverin-dalana</h3>
+              <p>Interdiction de faire demi-tour</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo hisongonan’ny fiara rehetra">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">2 FIARA</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo hisongonan’ny fiara rehetra</h3>
+              <p>Interdiction de dépasser pour tout véhicule</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo hisongonan’ny fiara lehibe mihoatra ny 3,5 tonnes">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">CAMION</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo hisongonan’ny fiara lehibe mihoatra ny 3,5 tonnes</h3>
+              <p>Interdiction de dépasser pour tout véhicule de plus de 3,5 tonnes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Mijanona fa misy fisavana ataon’ny Douane">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">DOUANE</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Mijanona fa misy fisavana ataon’ny Douane</h3>
+              <p>Arrêt : contrôle de Douanes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Mijanona fa misy fisavana ataon’ny Gendarmerie">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">GEND.</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Mijanona fa misy fisavana ataon’ny Gendarmerie</h3>
+              <p>Arrêt : contrôle de Gendarmerie</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo ijanonana manomboka ny 1 ka hatramin’ny 15 amin’ny volana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#2563eb" />
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo ijanonana manomboka ny 1 ka hatramin’ny 15 amin’ny volana</h3>
+              <p>Stationnement interdit du 1er au 15 du mois</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo ijanonana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#2563eb" />
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo ijanonana</h3>
+              <p>Stationnement interdit</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo ijanonana na dia iray segondra">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#2563eb" />
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="8" />
+                <line x1="23" y1="23" x2="77" y2="77" stroke="#dc2626" stroke-width="8" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo ijanonana na dia iray segondra</h3>
+              <p>Arrêt interdit</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo alehan’ny fiara misy moteur">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">MOTEUR</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo alehan’ny fiara misy moteur</h3>
+              <p>Accès interdit à tout véhicule à moteur</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo alehan’ny fiara mpitatitra entana mihoatra ny 5,5 tonnes">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">5,5t</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo alehan’ny fiara mpitatitra entana mihoatra ny 5,5 tonnes</h3>
+              <p>Accès interdit aux véhicules de marchandises de plus de 5,5 tonnes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo alehan’ny bisikileta">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">VELO</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo alehan’ny bisikileta</h3>
+              <p>Accès interdit aux cyclistes</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-5">
+        <header class="lesson-head">
+          <div class="page-badge">5</div>
+          <div>
+            <span class="kicker">Pejy 5</span>
+            <h2>Interdiction sy fanombohan’ny obligation</h2>
+            <p>Famerana arakaraka ny fiara, refy, lanja, vitesse ary lalana.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azon’ny fiara tarihin-tanana aleha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">TANANA</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azon’ny fiara tarihin-tanana aleha</h3>
+              <p>Accès interdit aux véhicules à traction humaine</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azon’ny fiara tarihin-biby aleha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">BIBY</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azon’ny fiara tarihin-biby aleha</h3>
+              <p>Accès interdit aux véhicules à traction animale</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azon’ny fiara mihoatra ny 2 m ny sakany aleha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">2m</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azon’ny fiara mihoatra ny 2 m ny sakany aleha</h3>
+              <p>Accès interdit aux véhicules dont la largeur dépasse 2 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azon’ny fiara mihoatra ny 3,5 m ny haavony aleha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">3,5m</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azon’ny fiara mihoatra ny 3,5 m ny haavony aleha</h3>
+              <p>Accès interdit aux véhicules dont la hauteur dépasse 3,5 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azon’ny fiara milanja mihoatra ny 5,5 tonnes aleha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">5,5t</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azon’ny fiara milanja mihoatra ny 5,5 tonnes aleha</h3>
+              <p>Accès interdit aux véhicules de plus de 5,5 tonnes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Hafainganam-pandeha voafetra ho 50 km/h">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">50</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Hafainganam-pandeha voafetra ho 50 km/h</h3>
+              <p>Limitation de vitesse à 50 km/h</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo aleha amin’ny fotoana ny orana">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">ORANA</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo aleha amin’ny fotoana ny orana</h3>
+              <p>Accès temporairement interdit à cause de la pluie</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo hampanenoana anjomara">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">ANJ.</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo hampanenoana anjomara</h3>
+              <p>Interdit de klaxonner</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo alehan’ny fiara mpitatitra olona mihoatra ny 3,5 t">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">BUS</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo alehan’ny fiara mpitatitra olona mihoatra ny 3,5 t</h3>
+              <p>Accès interdit aux véhicules de transport en commun de plus de 3,5 t</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy azo alehan’ny motocyclette">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">MOTO</text>
+                <line x1="23" y1="77" x2="77" y2="23" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy azo alehan’ny motocyclette</h3>
+              <p>Accès interdit aux motocyclettes</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana azo hifanenana ka izay mifanena no mandefitra aloha">
+                <circle cx="50" cy="50" r="45" fill="#dc2626" />
+                <circle cx="50" cy="50" r="34" fill="#ffffff" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#111827">↓↑</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana azo hifanenana ka izay mifanena no mandefitra aloha</h3>
+              <p>Circulation à double sens : priorité aux véhicules venant d’en face</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy mandeha mian-kavanana">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">→</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy mandeha mian-kavanana</h3>
+              <p>Obligation de tourner à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy mandeha mian-kavia">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">↰</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy mandeha mian-kavia</h3>
+              <p>Obligation de tourner à gauche</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy handehanan’ny bisikileta">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">VELO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy handehanan’ny bisikileta</h3>
+              <p>Piste obligatoire pour les cyclistes</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-6">
+        <header class="lesson-head">
+          <div class="page-badge">6</div>
+          <div>
+            <span class="kicker">Pejy 6</span>
+            <h2>PANNEAUX D’OBLIGATION sy fin d’interdiction</h2>
+            <p>Panneaux manga mandidy fihetsika; panneaux fotsy voatsipika manambara fiafarana.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy hanerena ny sisiny havanana">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">→</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy hanerena ny sisiny havanana</h3>
+              <p>Obligation de serrer à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy hiodinana">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">↻</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy hiodinana</h3>
+              <p>Sens giratoire obligatoire</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy mandeha mihoatra ny 30 km/h">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">30</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy mandeha mihoatra ny 30 km/h</h3>
+              <p>Obligation de rouler à 30 km/h au minimum</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Tsy maintsy hiodinana ankavanana ny obstacle">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">↘</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Tsy maintsy hiodinana ankavanana ny obstacle</h3>
+              <p>Obligation de tourner l’obstacle à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana tsy maintsy haleha mahitsy na hivily ankavanana">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">↑↱</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana tsy maintsy haleha mahitsy na hivily ankavanana</h3>
+              <p>Obligation d’aller tout droit ou de tourner à droite</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Lalana tsy maintsy haleha mahitsy na hivily ankavia">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">↑↰</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Lalana tsy maintsy haleha mahitsy na hivily ankavia</h3>
+              <p>Obligation d’aller tout droit ou de tourner à gauche</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Toerana tsy maintsy handrehitra jiro">
+                <circle cx="50" cy="50" r="46" fill="#2563eb" /><text x="50" y="58" text-anchor="middle"
+                  font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">FEUX</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Toerana tsy maintsy handrehitra jiro</h3>
+              <p>Obligation d’allumer les feux</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny fepetra rehetra voalaza teo aloha">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#111827"></text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny fepetra rehetra voalaza teo aloha</h3>
+              <p>Fin de toute prescription précédemment signalée</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny toerana tsy azo ijanonana">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#111827">P</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny toerana tsy azo ijanonana</h3>
+              <p>Fin d’interdiction de stationner</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny hafainganam-pandeha 50 km/h">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#111827">50</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny hafainganam-pandeha 50 km/h</h3>
+              <p>Fin de limitation de vitesse à 50 km/h</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny fandrarana hisongona">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#111827">2
+                  FIARA</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny fandrarana hisongona</h3>
+              <p>Fin d’interdiction de dépasser</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny tsy azo hampanenoana anjomara">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800"
+                  fill="#111827">ANJ.</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny tsy azo hampanenoana anjomara</h3>
+              <p>Fin d’interdiction de klaxonner</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny tsy maintsy handrehitana jiro">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800"
+                  fill="#111827">FEUX</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny tsy maintsy handrehitana jiro</h3>
+              <p>Fin d’obligation d’allumer les feux</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiafaran’ny toerana azo ijanonana anatin’ny fotoana voafetra">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#111827" stroke-width="3" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#111827">P</text>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#111827" stroke-width="7" />
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiafaran’ny toerana azo ijanonana anatin’ny fotoana voafetra</h3>
+              <p>Fin de zone de stationnement réglementé</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fiatombohan’ny toerana azo ijanonana ao anatin’ny fotoana voafetra">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">P</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fiatombohan’ny toerana azo ijanonana ao anatin’ny fotoana voafetra</h3>
+              <p>Début de zone de stationnement réglementé</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-7">
+        <header class="lesson-head">
+          <div class="page-badge">7</div>
+          <div>
+            <span class="kicker">Pejy 7</span>
+            <h2>SIMPLE INDICATION</h2>
+            <p>Panneaux efamira na mahitsizoro manome vaovao momba ny toerana sy serivisy.</p>
+          </div>
+        </header>
+        <div class="sign-grid">
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Toerana malalaka azo hijanonana">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">P</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Toerana malalaka azo hijanonana</h3>
+              <p>Parking</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Toerana malalaka azo hijanonana afaka 500 m">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">P
+                  500</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Toerana malalaka azo hijanonana afaka 500 m</h3>
+              <p>Parking à 500 m</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img" aria-label="Hopitaly">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">H</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Hopitaly</h3>
+              <p>Hôpital</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Ala mora mirehitra">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">AFO</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Ala mora mirehitra</h3>
+              <p>Forêt facilement inflammable</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Toeram-pitsaboana vonjimaika">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">+</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Toeram-pitsaboana vonjimaika</h3>
+              <p>Poste de secours</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img" aria-label="Miditra tanàna">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800"
+                  fill="#ffffff">BETAF</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Miditra tanàna</h3>
+              <p>Entrée dans une agglomération</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Toeram-pilaisana tranolay">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">⛺</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Toeram-pilaisana tranolay</h3>
+              <p>Camping autorisé</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Ho an’ireo fiara tompon-dalana">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">↓↑</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Ho an’ireo fiara tompon-dalana</h3>
+              <p>Panneau pour les véhicules prioritaires</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Takela-by entin-tanana 50 m mialoha sy aorian’ny andiam-biby fiompy">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800"
+                  fill="#ffffff">BIBY</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Takela-by entin-tanana 50 m mialoha sy aorian’ny andiam-biby fiompy</h3>
+              <p>Panneau mobile porté 50 m devant et derrière un troupeau d’animaux domestiques</p>
+            </div>
+          </article>
+
+          <article class="sign-card">
+            <div class="sign-visual"><svg class="sign-svg" viewBox="0 0 100 100" role="img"
+                aria-label="Fanoroana tanàna sy zotra">
+                <rect x="5" y="5" width="90" height="90" rx="6" fill="#2563eb" /><text x="50" y="58"
+                  text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800"
+                  fill="#ffffff">→</text>
+              </svg></div>
+            <div class="sign-copy">
+              <h3>Fanoroana tanàna sy zotra</h3>
+              <p>Direction : Ambohipotsy / Antananarivo</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-8">
+        <header class="lesson-head">
+          <div class="page-badge">8</div>
+          <div>
+            <span class="kicker">Pejy 8</span>
+            <h2>Code de la route sy teny fampiasa</h2>
+            <p>Famaritana fototra momba ny lalana, sampanana ary mpampiasa lalana.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>CHAPITRE I — CODE DE LA ROUTE</h3>
+            <p><strong>1) Inona no antsoina hoe CODE DE LA ROUTE?</strong></p>
+            <p>
+              Fitambaran’ny fitsipika sy fepetra ampiharina amin’izay rehetra mampiasa ny lalana,
+              natao indrindra isorohana ny loza ary koa ahazoana fifamoivoizana milamina sy mirindra
+              ary koa haingana.
+            </p>
+            <p><strong>2) Iza avy ireo mpampiasa ny lalana?</strong></p>
+            <ul class="text-list">
+              <li>Ny mpandeha an-tongotra.</li>
+              <li>Ny mpamily fiara.</li>
+              <li>Ny mpamily fiara manokana: ambulance, fiara mpanamboatra lalana, fiaran’ny banky, pompiers, sns.</li>
+              <li>Ny mpamily fiara momba ny fambolena.</li>
+              <li>Ny mpamily fiaran-dalamby.</li>
+              <li>Mpitondra bisikileta sy moto.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE II — TENY FAMPIASA</h3>
+            <p><strong>Agglomération:</strong> tanàna na tanànan-dehibe.</p>
+            <p><strong>Lieu-dit:</strong> tanàna kely.</p>
+            <p><strong>Lalana (Route):</strong> fitambaran’ny faritra ampiasain’ny fiara sy ny mpandeha an-tongotra.
+              Eny an-tanàna dia misy anarana ny lalana ary antsoina hoe « rue », « boulevard » na « avenue ».</p>
+            <p><strong>Arabe na chaussée:</strong> faritra andehanan’ny fiara.</p>
+            <p><strong>Laharana na voie:</strong> fizaran’ny arabe ahafahan’ny fiara iray mandeha,
+              atao hoe « matérialisée » rehefa hita amin’ny marika ny fizarana.</p>
+            <p><strong>Intersection:</strong> fihaonan-dalana roa na maro.</p>
+            <p><strong>Inona avy ny karazana sampanana?</strong> Misy karazany efatra:</p>
+            <ul class="text-list">
+              <li>Sampanana miendrika X.</li>
+              <li>Sampanana miendrika Y.</li>
+              <li>Sampanana miendrika T.</li>
+              <li>Sampanana miendrika kintana: fihaonan-dalana maromaro.</li>
+            </ul>
+            <p><strong>Inona avy ireo faritra eny amin’ny sampanana?</strong></p>
+            <p>Toerana tena mampidi-doza ny sampanana ary mitaky fifohazana sy fitandremana mandritra ireo faritra:</p>
+            <ul class="text-list">
+              <li><strong>Zone de présélection:</strong> mbola tsy misy tsipika mizara ny lalana.</li>
+              <li><strong>Zone de triage:</strong> efa misy tsipika tapaka mizara, antsoina hoe ligne d’annonce.</li>
+              <li><strong>Zone de stockage:</strong> ahitana tsipika mitohy.</li>
+              <li><strong>Zone de conflit:</strong> faritra ao anatin’ny sampanana.</li>
+            </ul>
+            <p><strong>Lalan-dehibe:</strong> lalana be fiara mandalo ahitana takela-by;
+              fiandohan’ny lalana manam-pahefana, lalan-dehibe mifanapaka na tapahin’ny lalan-kely.</p>
+            <p><strong>Lalan-kely:</strong> lalana vitsy mpandalo ahitana takela-by fandefitrana na STOP.
+              Raha lalan-kely mifampaka tsy misy famantarana, ny avy ankavanana no mandeha aloha.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-9">
+        <header class="lesson-head">
+          <div class="page-badge">9</div>
+          <div>
+            <span class="kicker">Pejy 9</span>
+            <h2>SAMPIANANA sy priorité</h2>
+            <p>Fampiharana ny priorité amin’ny lalan-dehibe sy lalan-kely.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>SAMPIANANA — Karazana priorité</h3>
+            <p><strong>1) Lalan-dehibe mifanapaka:</strong> arahina ny famantarana priorité hita eo amin’ny
+              intersection.</p>
+            <p><strong>2) Lalan-dehibe tapahin’ny lalan-kely:</strong> ny avy eny amin’ny lalan-dehibe no manana
+              priorité.</p>
+            <p><strong>3) Cédez:</strong> mandefitra; mijanona raha ilaina mba hanomezana lalana.</p>
+            <p><strong>Priorité à gauche:</strong> izay tsy manana fiara eo ankavia no mandeha aloha,
+              raha misy famantarana manokana mandidy izany.</p>
+            <p><strong>Lalan-kely mifampaka:</strong> priorité à droite, raha tsy misy famantarana hafa.</p>
+            <p><strong>Lalan-kely roa mifanapaka mampidi-doza:</strong> priorité à droite.</p>
+          </article>
+          <article class="definition-card">
+            <h3>Fitsipika fampiharina</h3>
+            <ul class="text-list">
+              <li>Jereo aloha ny agent de circulation.</li>
+              <li>Jereo ny feux tricolores.</li>
+              <li>Jereo ny panneaux sy balises.</li>
+              <li>Jereo ny marquage au sol.</li>
+              <li>Raha tsy misy famantarana hafa, ampiharo ny priorité à droite.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-10">
+        <header class="lesson-head">
+          <div class="page-badge">10</div>
+          <div>
+            <span class="kicker">Pejy 10</span>
+            <h2>Route prioritaire sy autoroute</h2>
+            <p>Famantarana route prioritaire sy fitsipika fototra amin’ny autoroute.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Route prioritaire</h3>
+            <p><strong>Losange jaune:</strong> fiandohan’ny lalana manam-pahefana.</p>
+            <p><strong>Losange jaune voatsipika:</strong> fiafaran’ny lalana manam-pahefana.</p>
+            <p><strong>STOP:</strong> priorité à gauche et à droite; tsy maintsy mijanona tanteraka.</p>
+            <p>Ny panneau STOP ancien modèle sy nouveau modèle dia mitovy hevitra.</p>
+          </article>
+          <article class="definition-card">
+            <h3>AUTOROUTE</h3>
+            <p><strong>Autoroute:</strong> lalana natao handehanana haingana.</p>
+            <p><strong>Vitesse farany ambany:</strong></p>
+            <ul class="text-list">
+              <li>Tsy azo alehan’ny fiara tsy afaka mandeha mihoatra ny 40 km/h.</li>
+              <li>Tsy mahazo mandeha amin’ny ilany farany havia ny fiara mandeha latsaky ny 80 km/h, araka ny fanazavana
+                ao amin’ny boky.</li>
+            </ul>
+            <p><strong>Vitesse farany ambony voalazan’ny boky:</strong></p>
+            <ul class="text-list">
+              <li>130 km/h raha tsara ny fepetra andehanana.</li>
+              <li>110 km/h ho an’ny permis latsaky ny 2 taona, na raha ratsy ny fahitana na malama ny lalana.</li>
+              <li>50 km/h raha latsaky ny 50 m ny fahitana.</li>
+            </ul>
+            <p>Tsy azo alehan’ny mpandeha an-tongotra, moto kely, fiara kely tsy mahatratra ny vitesse takiana,
+              ary fitaterana manokana sasany ny autoroute.</p>
+          </article>
+          <article class="definition-card">
+            <h3>Faritra hita eny amin’ny autoroute</h3>
+            <ul class="text-list">
+              <li>Arabe roa lehibe, misy laharana maromaro.</li>
+              <li>Terre-plein central.</li>
+              <li>Bande d’arrêt d’urgence.</li>
+              <li>Toerana fiantsonana sy téléphone.</li>
+              <li>Bretelle d’accès.</li>
+              <li>Voie d’accélération.</li>
+              <li>Croisement: fifanenana, samy manery ankavanana.</li>
+              <li>Rétrograder: mampidina vitesse, ohatra 4e → 3e → 2e.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-11">
+        <header class="lesson-head">
+          <div class="page-badge">11</div>
+          <div>
+            <span class="kicker">Pejy 11</span>
+            <h2>Permis B, visite médicale ary fiara manam-pahefana</h2>
+            <p>Fepetra ahazoana permis B sy fepetra hitondrana fiara manokana.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>CHAPITRE III — NY FAHAZOAN-DALANA HAMILY FIARA SOKAJY B</h3>
+            <p><strong>1) Farito ny antsoina hoe Permis B.</strong></p>
+            <p>
+              Ny Permis B dia taratasy fanamarinana omen’ny Centre d’immatriculation,
+              ahafahana mamily fiara kely latsaky ny 3,5 t, misy toerana sivy 9 anatin'izany ny mpamily,
+              ary afaka mitarika remorque latsaky ny 750 kg. Valo ambin’ny folo taona katroka raha kely
+              indrindra no maka azy. Ny permis B dia antsoina hoe « maharitra » ho an’ny fiara particulier,
+              izany hoe tsy mila certificat médical amin’ny fampiasana particulier araka ny fanazavana ao amin’ny boky.
+            </p>
+            <p><strong>2) Iza no azo omena permis B?</strong></p>
+            <ul class="text-list">
+              <li>Feno 18 taona katroka raha kely indrindra.</li>
+              <li>Mahafeno ny taratasy filatsahana ho mpianatra.</li>
+              <li>Natolotry ny auto-école.</li>
+              <li>Salama ara-batana sy ara-tsaina.</li>
+              <li>Afaka tamin’ny fanadinana théorique sy pratique.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>3) Faharetan’ny visite médicale</h3>
+            <ul class="text-list">
+              <li>18–40 taona: visite isaky ny 5 taona.</li>
+              <li>40–52 taona: visite isaky ny 3 taona.</li>
+              <li>52–60 taona: visite isaky ny 2 taona.</li>
+              <li>Mihoatra ny 60 taona: visite isan-taona.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>4) Fiara azo entina amin’ny permis B sy fepetra fanampiny</h3>
+            <ul class="text-list">
+              <li><strong>Fiara particulier:</strong> permis sy fiche d’infraction.</li>
+              <li><strong>Taxi:</strong> feno 21 taona, feno 1 taona ny permis, certificat médical ary capacité taxi.
+              </li>
+              <li><strong>Ambulance:</strong> feno 21 taona, feno 1 taona ny permis, certificat médical ary capacité
+                communale.</li>
+              <li><strong>Auto-école:</strong> feno 21 taona, feno 1 taona ny permis, certificat médical ary CAP
+                ahafahana mampianatra mamily fiara.</li>
+              <li><strong>Fitaterana ankizy:</strong> feno 21 taona, feno 1 taona ny permis ary certificat médical.</li>
+              <li><strong>Fitaterana entana:</strong> certificat médical araka ny fepetra voalazan’ny boky.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>5) Fiara manam-pahefana</h3>
+            <ul class="text-list">
+              <li>Fiaran’ny filoham-pirenena.</li>
+              <li>Pompiers.</li>
+              <li>Polisy.</li>
+              <li>Zandary.</li>
+              <li>Fiara mpamonjy voina.</li>
+              <li>Andian-tafika.</li>
+              <li>Fiara mpitondra faty.</li>
+              <li>Fiara mpitondra mariazy.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-12">
+        <header class="lesson-head">
+          <div class="page-badge">12</div>
+          <div>
+            <span class="kicker">Pejy 12</span>
+            <h2>Fitondrana entana, fitaterana ankizy ary litera A–O–D</h2>
+            <p>Fetra ara-batana amin’ny fiara sy karazana signalisation.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>CHAPITRE IV — FITONDRANA ENTANA SY FITATERANA ANKIZY</h3>
+            <p><strong>1) Raha mihoatra ny haben’ny fiara ny entana, omeo ny fetra lehibe indrindra azo entina.</strong>
+            </p>
+            <ul class="text-list">
+              <li>Any aoriana: 3 m ary asiana fanion rouge.</li>
+              <li>Eo aloha: 0 m; tsy tokony hihoatra.</li>
+              <li>Eo amin’ny sisiny: refy voafetra araka ny fahazoan-dalana sy ny lalàna.</li>
+              <li>Eo ambony tafo: 80 cm.</li>
+            </ul>
+            <p><strong>2) Refin’ny fiara lehibe indrindra:</strong> sakany 2,50 m ary haavony 3,80 m.
+              Raha mihoatra izany dia mila fahazoan-dalana manokana any amin’ny manam-pahefana mahefa.</p>
+          </article>
+          <article class="definition-card">
+            <h3>FITATERANA ANKIZY</h3>
+            <ul class="text-list">
+              <li>Ankizy roa isaky ny toerana raha tsy mihoatra ny 10 taona ny taonany.</li>
+              <li>Tsy azo apetraka eo aloha ny zaza latsaky ny 5 taona.</li>
+              <li>Azo antoka fa misy hidiny tsy voavaha ny varavarana.</li>
+              <li>Mandeha milamina ary tsy misatotsatoka; tsy manao coup de frein sy coup de volant tampoka.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE V — LITERA A, O ary D</h3>
+            <p>Hita amin’ny fiara vaventy mihoatra ny 2,50 m ny sakany na 3,80 m ny haavony.</p>
+            <p><strong>Litera A — ACOUSTIQUE:</strong> mety ho hita eo aorianan’ny fiara vaventy.
+              Midika fa misy fitaovana mpandre feo ilay fiara, ka azo ampandrenesina amin’ny alalan’ny anjomara.
+              Rehefa misongona azy amin’ny alina dia mampiasa code-phare mifandimby.</p>
+            <p><strong>Litera O — OPTIQUE:</strong> mety ho hita eo aorianan’ny fiara vaventy.
+              Midika fa misy fitaovana fandraisana hazavana ilay fiara, ka azo ampandrenesina amin’ny alalan’ny jiro.
+              Rehefa misongona azy dia mandefa phare mifandimby araka ny toe-javatra.</p>
+            <p><strong>Litera D — DANGER:</strong> fiara exceptionnelle noho ny sakany mihoatra ny 2,50 m
+              na haavony mihoatra ny 3,80 m. Tokony hitandrina rehefa mifanena na misongona azy,
+              ary mifidy toerana malalaka. Raha tery ny lalana dia mijanona. Ny litera D dia hita eo aloha sy eo
+              aoriana.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE VI — SIGNALISATION ROUTIÈRE</h3>
+            <ul class="text-list">
+              <li>Polisy na zandary: fanambarana amin’ny tanana.</li>
+              <li>Feux tricolores.</li>
+              <li>Panneaux sy balises: signalisation verticale, fanambarana mitsangana.</li>
+              <li>Marquage au sol: signalisation horizontale, fanambarana mandry.</li>
+              <li>Ligne: discontinue, continue, dérivée ary zigzag.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-13">
+        <header class="lesson-head">
+          <div class="page-badge">13</div>
+          <div>
+            <span class="kicker">Pejy 13</span>
+            <h2>Marquage au sol sy famantarana ataon’ny polisy</h2>
+            <p>Karazana marquage sy dikan’ny fihetsiky ny agent de circulation.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Karazana marquage sy signalisation horizontale</h3>
+            <ul class="text-list">
+              <li>Bande blanche: 50 cm discontinue, 25 cm, na 10–15 cm amin’ny limite d’arrêt.</li>
+              <li>Bande de cérame.</li>
+              <li>Flèche directionnelle.</li>
+              <li>Flèche de rabattement.</li>
+              <li>Îlot directionnel.</li>
+              <li>Îlot séparateur.</li>
+              <li>Passage pour piétons.</li>
+              <li>Débouché de cyclistes.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>POLISY NA ZANDARY — Antanan-dehibe sy ambanivohitra</h3>
+            <p><strong>1) Hita miorirana:</strong> manam-pahefana na priorité ny lalana hitany amin’ny profil.</p>
+            <p><strong>2) Hita manatrika na andamosina:</strong> midika STOP na mijanona.</p>
+            <p><strong>3) Hita manangana tanana iray:</strong> izay voatondro no mijanona; mampiomana fijanonana.</p>
+            <p><strong>4) Hita miorirana manodinkodina tanany iray:</strong> midika hoe mandeha na manafaingana araka ny
+              baiko.</p>
+            <p><strong>5) Hita miorirana mampiakatra sy mampidina ny tanana:</strong> mampandeha miadana.</p>
+            <p><strong>6) Milaza ny lalana tokony halehan’ny mpitondra fiara:</strong>
+              ny fihetsiky ny tanana no manondro raha tsy maintsy miankavia na miankavanana.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-14">
+        <header class="lesson-head">
+          <div class="page-badge">14</div>
+          <div>
+            <span class="kicker">Pejy 14</span>
+            <h2>Feux tricolores sy balises</h2>
+            <p>Dikan’ny jiro telo loko sy karazana balises.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>JIRO TELO LOKO</h3>
+            <div class="signal-table">
+              <div><span class="lamp red"></span><strong>Mena:</strong> STOP; mitovy amin’ny polisy hita manatrika na
+                andamosina.</div>
+              <div><span class="lamp yellow"></span><strong>Mavo:</strong> mampiomana fijanonana; mitovy amin’ny polisy
+                manangana tanana iray.</div>
+              <div><span class="lamp green"></span><strong>Maitso:</strong> mandeha avy hatrany, fa manaja ny mpandeha
+                an-tongotra raha misy; priorité de passage.</div>
+            </div>
+            <p><strong>Mena miaraka amin’ny flèche verte ankavanana:</strong> afaka mivily ankavanana,
+              fa manaja ny fiara sy ny mpandeha manana priorité.</p>
+            <p><strong>Flèche verte:</strong> mandeha amin’ny zotra tondroiny ihany.</p>
+            <p><strong>Mavo mipipika:</strong> tsy miasa ara-dalàna ny jiro hafa;
+              ampiharina ny priorité à droite raha tsy misy fanambarana hafa.</p>
+          </article>
+          <article class="definition-card">
+            <h3>BALIZY — Les balises</h3>
+            <ul class="text-list">
+              <li>Balise hita amin’ny fiolahana.</li>
+              <li>Balise hita amin’ny lalana miha-tery: 150 m ivelan’ny tanàna ary 50 m ao an-tanàna, araka ny boky.
+              </li>
+              <li>Balise hita manerana ny sampanana: priorité à droite.</li>
+              <li>Balise délinéateur: fanerena sisin-dalana na lalana miolakolaka.</li>
+              <li>Balise hita manatrika: manambara fandefitrana.</li>
+              <li>Balise hita miorirana: manambara priorité.</li>
+              <li>Balises miverimberina alohan’ny lalam-by: 150 m, 100 m ary 50 m.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-15">
+        <header class="lesson-head">
+          <div class="page-badge">15</div>
+          <div>
+            <span class="kicker">Pejy 15</span>
+            <h2>Balises sy marquage au sol</h2>
+            <p>Famaritana ny balise sy ny tsipika mitohy na tapaka.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>BALISE</h3>
+            <p>Hita amin’ny virage tena mampidi-doza sy eny amin’ny îlot.</p>
+            <p>
+              Ny balise dia zavatra vita amin’ny béton armé hita indrindra any ivelan’ny tanàna.
+              Mety hapetraka eo alohan’ny panneau ary ampiasaina ho fanambarana na famaritana ny sisin-dalana.
+            </p>
+          </article>
+          <article class="definition-card">
+            <h3>MARQUAGE AU SOL</h3>
+            <p>Marika mandry eny amin’ny arabe. Misy karazany:</p>
+            <ul class="text-list">
+              <li>Marika mandrara: marquage au sol d’interdiction.</li>
+              <li>Marika mandidy: marquage obligatoire.</li>
+              <li>Tondro zotra: flèche directionnelle sy flèche de rabattement.</li>
+            </ul>
+            <p><strong>Ligne continue:</strong> tsipika mitohy; tsy azo hiampitana na hanaovana dépassement.</p>
+            <p><strong>Ligne discontinue:</strong> tsipika tsy mitohy; azo hiampitana raha tsy manelingelina,
+              ary mivily tsikelikely.</p>
+            <p><strong>Refy voalazan’ny boky:</strong></p>
+            <ul class="text-list">
+              <li>Ao an-tanàna: miloko 3 m, tsy miloko 3 m.</li>
+              <li>Ivelan’ny tanàna: miloko 3 m, tsy miloko 10 m.</li>
+              <li>Ligne dérivée eny amin’ny sisin-dalana: miloko 2 m, tsy miloko 4 m.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-16">
+        <header class="lesson-head">
+          <div class="page-badge">16</div>
+          <div>
+            <span class="kicker">Pejy 16</span>
+            <h2>Lignes spéciales sy bande blanche</h2>
+            <p>Zigzag, ligne d’annonce, ligne mixte ary limite d’arrêt.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Lignes spéciales</h3>
+            <p><strong>Ligne dérivée:</strong> mety tapaka na mitohy; ampiasaina amin’ny sisin-dalana
+              sy amin’ny toerana fijanonana vetivety.</p>
+            <p><strong>Tsipika zigzag:</strong> BUS na TAXI no mahazo mijanona.</p>
+            <p><strong>Ligne d’annonce:</strong> manambara fa hisy ligne continue eo aloha.
+              Refy ao amin’ny boky: miloko 3 m, tsy miloko 1,5 m.</p>
+            <p><strong>Ligne mixte:</strong> ny tsipika eo amin’ny ilanao no arahina.</p>
+          </article>
+          <article class="definition-card">
+            <h3>BANDE BLANCHE sy BANDE DE CÉRAME</h3>
+            <p><strong>Bande de cérame:</strong> tsy azo atao ny mijanona eo aminy.</p>
+            <ul class="text-list">
+              <li>Mena sy fotsy: fanjakana.</li>
+              <li>Mavo sy fotsy: privé.</li>
+            </ul>
+            <p><strong>Bande blanche 50 cm continue:</strong> STOP; limite d’arrêt amin’ny sampanana.</p>
+            <p><strong>Bande blanche discontinue 50 cm miaraka amin’ny continue 25 cm:</strong> Cédez le passage.</p>
+            <p><strong>Bande blanche 10–15 cm:</strong> limite d’arrêt sy priorité à droite,
+              raha tsy misy signalisation hafa toy ny polisy, jiro na panneau.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-17">
+        <header class="lesson-head">
+          <div class="page-badge">17</div>
+          <div>
+            <span class="kicker">Pejy 17</span>
+            <h2>Flèches, îlots ary rond-point</h2>
+            <p>Fomba fampiasana flèche de direction, rabattement ary îlot.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>FLÈCHES</h3>
+            <p><strong>Flèche directionnelle:</strong> manondro ny zotra na làlana tokony haleha.</p>
+            <p><strong>Flèche de rabattement:</strong> mampiomana hiala amin’ny voie iray sy hifindra tsikelikely.
+              Any amin’ny tsipika tapaka no manomboka mivily, fa tsy miandry ny ligne continue.</p>
+          </article>
+          <article class="definition-card">
+            <h3>ÎLOT</h3>
+            <p><strong>Îlot séparateur:</strong> manasaraka ny arabe. Mety hisy voninkazo na fitaovana eo aminy.
+              Tsy tokony hanitsaka ny îlot ny fiara.</p>
+            <p><strong>Îlot directionnel:</strong> mandidy ny zotra. Tsy azo atao ny miodina amin’ny tendrony.
+              Karazana sens unique ny fivezivezena manodidina azy.</p>
+          </article>
+          <article class="definition-card">
+            <h3>ROND-POINT</h3>
+            <p>Mihodina manodidina ny îlot araka ny famantarana sy ny sens giratoire.</p>
+            <p>Tsy tokony hijanona ao anatiny, ary mampiasa clignotant rehefa hivoaka.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-18">
+        <header class="lesson-head">
+          <div class="page-badge">18</div>
+          <div>
+            <span class="kicker">Pejy 18</span>
+            <h2>Passage piéton, bisikileta ary bornes</h2>
+            <p>Fiarovana ny mpandeha, bisikileta ary famantarana kilometatra.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Fiampitan’ny mpandeha an-tongotra</h3>
+            <ul class="text-list">
+              <li>Tsy azo ijanonana eo amboniny.</li>
+              <li>Mamela ny mpandeha hiampita.</li>
+              <li>Mandeha mora sy miomana hijanona.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Fiampitan’ny bisikileta — Bouche de cycliste</h3>
+            <ul class="text-list">
+              <li>Ajanina na omena lalana ny bisikileta miampita.</li>
+              <li>Tsy azo ijanonana eo amin’ny fiampitana.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>FANAMARIHANA SY BORNES</h3>
+            <p><strong>Ligne amin’ny sampanana:</strong> bande blanche misy refy voalaza ao amin’ny boky.</p>
+            <p><strong>Borne kilométrique:</strong> manondro ny Route Nationale sy ny kilometatra.</p>
+            <p><strong>Borne hectométrique:</strong> manasaraka 100 m.</p>
+            <p><strong>Borne de sous-préfecture:</strong> manondro ny faritra ara-pitantanana.</p>
+            <p>Araka ny fanamarihana ao amin’ny boky, ny lafiny ankavia amin’ny borne SP dia ivoahana,
+              ary ny lafiny ankavanana dia hidirana.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-19">
+        <header class="lesson-head">
+          <div class="page-badge">19</div>
+          <div>
+            <span class="kicker">Pejy 19</span>
+            <h2>Signalisation de priorité</h2>
+            <p>Tabilao mampitaha agent, feux, panneaux, balises ary marquage au sol.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>CHAPITRE VII — SIGNALISATION DE PRIORITÉ</h3>
+            <table class="priority-table">
+              <thead>
+                <tr>
+                  <th>Signalisation</th>
+                  <th>Agent</th>
+                  <th>Feux</th>
+                  <th>Panneau</th>
+                  <th>Balise</th>
+                  <th>Marquage au sol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Priorité de passage</strong><br>Fahefana mandeha avy hatrany</td>
+                  <td>Vue de profil, hita miorirana</td>
+                  <td>Feu vert</td>
+                  <td>Route prioritaire sy panneaux manome priorité</td>
+                  <td>Balise de priorité, vue de profil</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>Priorité G et D</strong><br>STOP / Cédez</td>
+                  <td>Un bras levé, vue de face ou de dos</td>
+                  <td>Rouge na rouge clignotant</td>
+                  <td>STOP na Cédez le passage</td>
+                  <td>Balise de cédez</td>
+                  <td>Bande blanche 50 cm continue ho an’ny STOP; bande blanche discontinue 50 cm miaraka amin’ny 25 cm
+                    continue ho an’ny Cédez</td>
+                </tr>
+                <tr>
+                  <td><strong>Priorité à gauche</strong></td>
+                  <td>—</td>
+                  <td>Feu secondaire</td>
+                  <td>Panneau hita manerana ny sampanana</td>
+                  <td>—</td>
+                  <td>Bande blanche mifanaraka amin’ny priorité à gauche</td>
+                </tr>
+                <tr>
+                  <td><strong>Priorité à droite</strong><br>Sampanana tsy misy fanambarana eny an-tanàna</td>
+                  <td>—</td>
+                  <td>Feu jaune clignotant raha tsy misy fanambarana hafa</td>
+                  <td>Lalan-kely mifampaka na lalan-dehibe mifampaka</td>
+                  <td>Balise d’intersection hita manerana ny sampanana</td>
+                  <td>Bande blanche 10–15 cm raha tsy misy signalisation hafa</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-20">
+        <header class="lesson-head">
+          <div class="page-badge">20</div>
+          <div>
+            <span class="kicker">Pejy 20</span>
+            <h2>Priorité et intersection ary jiron’ny fiara</h2>
+            <p>Famintinana ny priorité sy lisitry ny jiro eo aloha sy aoriana.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>PRIORITÉ ET INTERSECTION</h3>
+            <p><strong>1) Priorité de passage:</strong> fahefana mandeha avy hatrany.
+              Manaja ny mpandeha an-tongotra miampita ary manaja ny fiara raha hivily miankavia.</p>
+            <p><strong>2) Priorité à gauche et à droite:</strong> STOP na Cédez;
+              arahina ny famantarana hita eo amin’ny tableau.</p>
+            <p><strong>3) Priorité à gauche:</strong> izay tsy manana fiara eo ankavia no mandeha aloha,
+              raha misy fanambarana priorité à gauche.</p>
+            <p><strong>4) Priorité à droite:</strong> izay tsy manana fiara eo ankavanana no mandeha aloha.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE VIII — LES FEUX DE VÉHICULES</h3>
+            <p><strong>ALOHA — Jiro obligatoire:</strong></p>
+            <ul class="text-list">
+              <li>Code roa: feux de croisement.</li>
+              <li>Phare roa: feux de route, indrindra ivelan’ny tanàna.</li>
+              <li>Veilleuse roa: feux de stationnement.</li>
+              <li>Clignotant roa: indicateurs de direction.</li>
+            </ul>
+            <p><strong>Jiro facultatif:</strong> anti-brouillard, longue portée ary détresse.</p>
+            <p><strong>AORIANA — Jiro obligatoire:</strong></p>
+            <ul class="text-list">
+              <li>Feux de stop roa.</li>
+              <li>Clignotants roa.</li>
+              <li>Veilleuses na feux rouges roa.</li>
+              <li>Catadioptres.</li>
+              <li>Feu de police na feu d’immatriculation iray na roa.</li>
+            </ul>
+            <p><strong>Jiro facultatif aoriana:</strong> troisième feu de stop, anti-phare ary feu de recul.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-21">
+        <header class="lesson-head">
+          <div class="page-badge">21</div>
+          <div>
+            <span class="kicker">Pejy 21</span>
+            <h2>Fampiasana jiro sy stationnement/arrêt</h2>
+            <p>Halaviran’ny hazavana, fotoana fampiasana ary fahasamihafan’ny arrêt sy stationnement.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Jiro anatiny sy dikany</h3>
+            <p>Plafonnage, éclairage de tableau, lampe témoin, éclairage boîte à gants ary coffre arrière
+              dia jiro anatiny; misy obligatoire ary misy facultatif arakaraka ny fiara.</p>
+            <ul class="text-list">
+              <li><strong>CODE:</strong> tokony hanazava 30 m hatramin’ny 50 m eo aloha.</li>
+              <li><strong>PHARE:</strong> tokony hanazava mihoatra ny 100 m.</li>
+              <li><strong>VEILLEUSE:</strong> tokony ho hita 150 m.</li>
+              <li><strong>Plaque d’immatriculation:</strong> tokony ho hita 20 m.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>FOMBA FAMPIASANA NY JIRO</h3>
+            <p><strong>Veilleuse:</strong> ampiasaina amin’ny andro rehefa ratsy ny fahitana
+              toy ny manerika na manjavozavo; amin’ny alina rehefa mijanona eny amin’ny sisin-dalana.</p>
+            <p><strong>Code:</strong> ampiasaina rehefa tena ratsy ny fahitana, rehefa misy panneau
+              « allumez vos feux », eny an-tanàna amin’ny alina, rehefa manaraka fiara ary rehefa miditra virage.</p>
+            <p><strong>Phare:</strong> ampiasaina ivelan’ny tanàna amin’ny alina.
+              Tsy ampiasaina rehefa manaraka fiara na rehefa mifanena akaiky amin’ny fiara.</p>
+            <p><strong>Clignotant:</strong> ampiasaina rehefa hivily, hiainga, hivoaka laharana,
+              hisongona, hijanona, hanao demi-tour na marche arrière.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE IX — STATIONNEMENT ET ARRÊT</h3>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Fanavahana</th>
+                  <th>Stationnement</th>
+                  <th>Arrêt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Antony</td>
+                  <td>Mametraka fiara</td>
+                  <td>Manala sy mandray olona vetivety</td>
+                </tr>
+                <tr>
+                  <td>Faharetany</td>
+                  <td>Hatramin’ny 15 andro raha tsy misy fanerena hafa</td>
+                  <td>Fotoana fohy, 2 minitra raha be indrindra araka ny boky</td>
+                </tr>
+                <tr>
+                  <td>Mpamily</td>
+                  <td>Mety tsy eo amin’ny familiana</td>
+                  <td>Eo amin’ny familiana</td>
+                </tr>
+                <tr>
+                  <td>Moteur</td>
+                  <td>Vonoina</td>
+                  <td>Tsy voatery vonoina</td>
+                </tr>
+                <tr>
+                  <td>Panneau</td>
+                  <td>Stationnement interdit</td>
+                  <td>Arrêt interdit</td>
+                </tr>
+              </tbody>
+            </table>
+            <p><strong>Karazana stationnement:</strong> en bataille, en épis ary en ligne.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-22">
+        <header class="lesson-head">
+          <div class="page-badge">22</div>
+          <div>
+            <span class="kicker">Pejy 22</span>
+            <h2>Croisement, dépassement ary taratasy ara-dalàna</h2>
+            <p>Fifanenana, fisongonana, carte grise ary visite technique.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>CHAPITRE X — CROISEMENT</h3>
+            <p>
+              Ny atao hoe fifanenana dia fifanenan’ny fiara roa ao anatin’ny lalana iray.
+              Ahena ny vitesse ary samy manery ankavanana.
+              Rehefa manery ankavanana dia mamela elanelana iray metatra miala amin’ny trottoir,
+              araka ny fanazavana ao amin’ny boky.
+            </p>
+          </article>
+          <article class="definition-card">
+            <h3>DÉPASSEMENT — Fisongonana</h3>
+            <ul class="text-list">
+              <li>Mijery raha misy fandrarana.</li>
+              <li>Mijery ny tanjaky ny fiara raha afaka misongona.</li>
+              <li>Mijery raha malalaka ny lalana eo aloha sy aoriana.</li>
+              <li>Mandefa famantarana.</li>
+              <li>Mampidina vitesse raha ilaina mba hahazo hery.</li>
+              <li>Tokony hanana elanelam-pandeha ampy noho ny fiara hosongonana ny fiara hisongona.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE XI — PAPIER RÉGLEMENTAIRE POUR CONDUIRE</h3>
+            <p><strong>Taratasy mpamily:</strong> permis sy fiche d’infraction; CIN.</p>
+            <p><strong>Taratasin’ny fiara:</strong> carte grise, carte de visite technique,
+              attestation d’assurance miaraka amin’ny formulaire constat, ary vignette raha takiana.
+              Miampy taratasy manokana ireo fiara mpitatitra olona.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CARTE GRISE</h3>
+            <p>
+              Ny carte grise dia certificat ho an’ny fiara omen’ny Centre d’immatriculation
+              na ny Faritany. Ahitana ny mikasika ny fiara sy ny tompony, na fiara vaovao,
+              fiara novidiana na fiara nafarana. Ilain’ny fiara rehetra izy.
+            </p>
+            <p><strong>Zavatra hita ao anatiny:</strong></p>
+            <ul class="text-list">
+              <li>Anarana, fanampiny, adiresy ary asan’ny tompon’ny fiara.</li>
+              <li>Genre na karazan’ny fiara.</li>
+              <li>Marque, ohatra Toyota.</li>
+              <li>Type.</li>
+              <li>Numéro d’immatriculation.</li>
+              <li>Numéro de châssis.</li>
+              <li>Numéro de carrosserie.</li>
+              <li>Numéro de moteur.</li>
+              <li>Énergie na solika mampandeha ny fiara.</li>
+              <li>Puissance, firy chevaux.</li>
+              <li>Nombre de places.</li>
+              <li>Poids à vide sy charge utile.</li>
+              <li>Poids total autorisé en charge.</li>
+              <li>Date de mise en circulation.</li>
+              <li>Date de délivrance.</li>
+              <li>Fitomboky ny Centre d’immatriculation.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>VISITE TECHNIQUE</h3>
+            <p>
+              Ny visite technique dia taratasy na carnet omen’ny Direction Générale de la Sécurité Routière,
+              ahitana ny mikasika ny fiara sy ny tompony ary ny faharetan’ny visite natao.
+              Ny tsy fahavitana visite technique manan-kery dia mety hahatonga mise en fourrière.
+            </p>
+            <p><strong>Fiara particulier:</strong> araka ny boky, tsy misy visite raha mbola latsaky ny 5 taona;
+              rehefa mihoatra ny 5 taona dia visite isan-taona.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-23">
+        <header class="lesson-head">
+          <div class="page-badge">23</div>
+          <div>
+            <span class="kicker">Pejy 23</span>
+            <h2>Visite technique, assurance ary antony mahatonga loza</h2>
+            <p>Faharetan’ny visite, singa jerena ary assurance automobile.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Faharetan’ny visite technique voalazan’ny boky</h3>
+            <ul class="text-list">
+              <li>Taxi: visite isaky ny 4 volana.</li>
+              <li>Ambulance sy mpitatitra ankizy: visite isaky ny 6 volana.</li>
+              <li>Mpitatitra entana: arakaraka ny taonan’ny fiara; ny boky manondro visite matetika kokoa amin’ny fiara
+                antitra.</li>
+              <li>Auto-école: visite isaky ny 6 volana raha latsaky ny 10 taona; matetika kokoa raha mihoatra ny 10
+                taona.</li>
+              <li>Cas exceptionnel: fiara sasany mandalo visite indray mandeha isan-taona.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Contrôle visite technique — Zavatra jerena</h3>
+            <ul class="text-list">
+              <li>Fampitahana ny visite technique sy ny fiara; tsy maintsy mifanaraka amin’ny carte grise.</li>
+              <li>Ny bika ivelany sy anatin’ny fiara.</li>
+              <li>Ny moteur: fuite d’huile, tabataba ary échappement.</li>
+              <li>Démarrage sy embrayage.</li>
+              <li>Frein: distance d’arrêt sy répartition au frein.</li>
+              <li>Direction na volant: tsy tokony hisy jeu be.</li>
+              <li>Suspension: amortisseurs sy silent-blocs.</li>
+              <li>Accessoires: rétroviseur, roue de secours, clés ary boîte à pharmacie.</li>
+              <li>Équipements: resaka jiro.</li>
+              <li>Zavatra mandeha amin’ny courant: essuie-glaces, vitres, sns.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>ATTESTATION D’ASSURANCE</h3>
+            <p>
+              Ny assurance dia karazana fandoavam-bola tsy maintsy atao any amin’ny trano fiantohana
+              mba hitsinjovana ny fahavoazana raha misy lozam-pifamoivoizana mitranga.
+            </p>
+            <p><strong>Responsabilité civile:</strong> contrat fototra tsy maintsy atao.</p>
+            <p><strong>Garanties fanampiny:</strong> firehetana, halatra, bris de vitre, sns.,
+              araka ny contrat. Ny « tout risque » dia facultatif.</p>
+            <p><strong>Saran’ny assurance:</strong> miankina amin’ny catégorie, nombre de places,
+              poids total en charge ary puissance.</p>
+            <p><strong>Fanamarihana:</strong> rehefa manao accident dia mampandre ny assurance,
+              fara-fahatarany ao anatin’ny 48 ora araka ny boky.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE XII — NY LOZAM-PIFAMOIVOIZANA</h3>
+            <p><strong>Inona no mety hahatonga ny loza?</strong></p>
+            <ul class="text-list">
+              <li>Mpamily mamo, mandeha mafy loatra, variana, mora tezitra, tsy manaja fitsipika na tsy ampy fahalalana
+                sy traikefa.</li>
+              <li>Mpandeha an-tongotra mamo na tsy mitandrina.</li>
+              <li>Fiara efa ratsy na ratsy kojakoja: frein, direction, jiro, sns.</li>
+              <li>Lalana simba, tery na ratsy.</li>
+              <li>Fanambarana na signalisation tsy ampy, tsy hita na tsy mazava.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-24">
+        <header class="lesson-head">
+          <div class="page-badge">24</div>
+          <div>
+            <span class="kicker">Pejy 24</span>
+            <h2>Fepetra raisina rehefa misy lozam-pifamoivoizana</h2>
+            <p>Accident matériel sy accident corporel.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Fepetra raisina raha sendran’ny lozam-pifamoivoizana</h3>
+            <p>Misy karazany roa ny loza: misy olona voadona, accident corporel,
+              ary tsy misy olona voadona, accident matériel.</p>
+          </article>
+          <article class="definition-card">
+            <h3>1) Accident matériel — Tsy misy olona voadona</h3>
+            <ol class="numbered-list">
+              <li>Mijanona haingana.</li>
+              <li>Faritana ny toerana misy ny fiara sy ny toerana nifandonana.</li>
+              <li>Hakisaka ny fiara raha mibahana ary azo atao soa aman-tsara.</li>
+              <li>Maka vavolombelona raha misy.</li>
+              <li>Mameno ny taratasy constat amin’ny formulaire constat.</li>
+              <li>Mampandre ny trano fiantohana ao anatin’ny 48 ora, araka ny boky.</li>
+            </ol>
+          </article>
+          <article class="definition-card">
+            <h3>2) Accident corporel — Misy olona voadona</h3>
+            <ol class="numbered-list">
+              <li>Mijanona haingana.</li>
+              <li>Faritana haingana ny toerana misy ny voadona ary atao ny vonjy taitra.</li>
+              <li>Alefa any amin’ny hopitaly akaiky indrindra ny voadona amin’ny ambulance na fiara azo antoka.</li>
+              <li>Tsy akisaka ny fiara; alamina ny fifamoivoizana raha ilaina.</li>
+              <li>Maka vavolombelona raha misy.</li>
+              <li>Mampandre ny zandary na polisy hanao constat.</li>
+              <li>Mampandre ny trano fiantohana ao anatin’ny 48 ora, araka ny boky.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-25">
+        <header class="lesson-head">
+          <div class="page-badge">25</div>
+          <div>
+            <span class="kicker">Pejy 25</span>
+            <h2>Afo amin’ny fiara, freinage ary fanasaziana</h2>
+            <p>Fomba fihetsika raha mirehitra ny fiara sy kajy momba ny freinage.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Raha mirehitra ny fiara</h3>
+            <ul class="text-list">
+              <li>Vonoina ny moteur ary mijanona haingana.</li>
+              <li>Sokafana am-pitandremana ny capot ary tsoahina ny cosse batterie raha azo antoka.</li>
+              <li>Vonoina ny afo amin’ny extincteur, vovoka na fasika; tsy mampiasa rano amin’ny afo mety hifandray
+                amin’ny solika na herinaratra.</li>
+              <li>Atao ny constat raha ilaina ary atao ny fanamboarana.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE XIII — FREINAGE</h3>
+            <p><strong>Karazana frein:</strong></p>
+            <ul class="text-list">
+              <li>Frein à pied.</li>
+              <li>Frein à main, izay afaka ampiasaina ho frein de secours.</li>
+              <li>Frein moteur.</li>
+            </ul>
+            <p><strong>Distance de réaction:</strong> rehefa manitsaka frein tampoka.</p>
+            <p class="formula">D1 = (V ÷ 10) × 3</p>
+            <p><strong>Distance de freinage:</strong></p>
+            <p class="formula">D2 = (V ÷ 10) × ((V ÷ 10) − 3)</p>
+            <p><strong>Distance d’arrêt:</strong></p>
+            <p class="formula">D = D1 + D2</p>
+            <p><strong>Ohatra amin’ny 80 km/h:</strong></p>
+            <ul class="text-list">
+              <li>D1 = 80 ÷ 10 × 3 = 24 m.</li>
+              <li>D2 = 80 ÷ 10 × (80 ÷ 10 − 3) = 8 × 5 = 40 m.</li>
+              <li>D = 24 + 40 = 64 m.</li>
+            </ul>
+            <p><strong>Fanamarihana:</strong> raha tsy miasa ny frein à pied,
+              ampiasaina ny frein moteur sy frein à main moramora.</p>
+            <p><strong>Frein moteur:</strong> 4e (80 km/h) → 3e (50 km/h) → 2e (30 km/h).
+              Rehefa tonga amin’ny 2e dia mampiasa frein à main moramora.</p>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE XIV — SANCTION ET INFRACTION</h3>
+            <p>Karazana fanasaziana voalazan’ny boky:</p>
+            <ul class="text-list">
+              <li>Contravention de police.</li>
+              <li>Fisintonana na fanafoanana permis.</li>
+              <li>Immobilisation du véhicule.</li>
+              <li>Mise en fourrière.</li>
+              <li>Fampidirana am-ponja.</li>
+            </ul>
+            <p><strong>Contravention de police:</strong> sazy omen’ny polisy, misokajy ho kilasy maromaro;
+              ny kilasy ambony no lehibe kokoa.</p>
+            <ul class="text-list">
+              <li>Fisongonana amin’ny toerana mampidi-doza.</li>
+              <li>Sur-nombre.</li>
+              <li>Mitondra taxi na taxi-be tsy misy capacité na licence.</li>
+              <li>Miditra sens interdit.</li>
+              <li>Mandeha amin’ny ankavian-dalana.</li>
+              <li>Tsy manaja priorité na STOP.</li>
+              <li>Mijanona amin’ny toerana mampidi-doza.</li>
+              <li>Mandeha mafy loatra.</li>
+              <li>Surcharge.</li>
+              <li>Tsy manana roue de secours, essuie-glaces, jiro na frein ilaina.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-26">
+        <header class="lesson-head">
+          <div class="page-badge">26</div>
+          <div>
+            <span class="kicker">Pejy 26</span>
+            <h2>Infractions, immobilisation, fourrière ary comportement</h2>
+            <p>Fandikan-dalàna sy fitondran-tena tokony hananan’ny mpamily.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Fisintonana na fanafoanana permis</h3>
+            <ul class="text-list">
+              <li>Mamo na mandositra rehefa misy accident.</li>
+              <li>Permis tsy mifanaraka amin’ny anarana, permis lany andro na visite médicale lany.</li>
+              <li>Tsy misy permis na mampiasa permis efa voasintona.</li>
+              <li>Permis tsy ara-dalàna.</li>
+              <li>Tsy manaja fiara manam-pahefana.</li>
+              <li>Tsy manaja jiro, polisy, panneau na marquage au sol.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Immobilisation du véhicule</h3>
+            <p>Mety hampijanonana tsy hahazo mihetsika ny fiara raha:</p>
+            <ul class="text-list">
+              <li>Mpamily mamo loatra na tsy manana permis.</li>
+              <li>Fiara manimba lalana na mitabataba.</li>
+              <li>Fiara lehibe loatra.</li>
+              <li>Fiara ratsy frein na ratsy jiro.</li>
+              <li>Tsy manaja barrière de pluie mihidy.</li>
+            </ul>
+            <p>Rehefa voavaha ny olana sy voaloa ny sazy dia afaka mandeha;
+              raha tsy izany dia mety hiditra fourrière ny fiara.</p>
+          </article>
+          <article class="definition-card">
+            <h3>Mise en fourrière</h3>
+            <ul class="text-list">
+              <li>Lamandy tsy voaloa.</li>
+              <li>Visite technique lany andro.</li>
+              <li>Fijanonana amin’ny toerana mampidi-doza.</li>
+              <li>Fiara nilaozana teny an-dalana.</li>
+              <li>Taratasy vahiny lany andro.</li>
+              <li>Kodiarana sola.</li>
+              <li>Fiara mibahana lalana.</li>
+              <li>Fitaterana an-tsokosoko na tsy manana licence.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Fampidirana am-ponja</h3>
+            <ul class="text-list">
+              <li>Taratasy hosoka.</li>
+              <li>Mibahan-dalana amin’ny fomba mampidi-doza.</li>
+              <li>Mitondra fiara tsy manana permis.</li>
+              <li>Mandositra rehefa misy accident.</li>
+              <li>Manao course tsy ara-dalàna.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Fandikan-dalàna voatanisa ao amin’ny boky</h3>
+            <ul class="text-list">
+              <li>Fampiasana tsy ara-dalàna na tsy ara-drariny ny anjomara.</li>
+              <li>Fanitsahana ligne continue.</li>
+              <li>Demi-tour ao an-tanàna.</li>
+              <li>Fandaozana fiara simba.</li>
+              <li>Plaque d’immatriculation tsy ara-dalàna na tsy misy.</li>
+              <li>Fampiasana phare manelingelina.</li>
+              <li>Fiara mamoaka feo mafy.</li>
+              <li>Tsy fisian’ny essuie-glaces.</li>
+              <li>Permis tsy hay vakiana.</li>
+              <li>Fijanonana manoloana garage, ambony trottoir na toerana voarara.</li>
+              <li>Tsy fanajana STOP.</li>
+              <li>Kodiarana sola.</li>
+              <li>Tsy fisian’ny jiro.</li>
+              <li>Fisongonana amin’ny fiolahana na fiakarana.</li>
+              <li>Fandehanana mafy loatra.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>CHAPITRE XV — COMPORTEMENT D’UN CONDUCTEUR EN CIRCULATION</h3>
+            <p>Tsy tokony hitondra fiara raha reraka na tsy ampy traikefa.</p>
+            <p>Tokony tsy ho taitaitra ary hifantoka amin’ny lalana.</p>
+            <p><strong>Rehefa hivily amin’ny sampanana:</strong> ahena ny hafainganam-pandeha,
+              jereo ny rétroviseur, mandefa clignotant ary manaja priorité.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-27">
+        <header class="lesson-head">
+          <div class="page-badge">27</div>
+          <div>
+            <span class="kicker">Pejy 27</span>
+            <h2>Départ, famindrana vitesse, démarrage en côte ary créneau</h2>
+            <p>Fomba fampiharana fototra amin’ny fiara misy boîte manuelle.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>DÉPART</h3>
+            <p><strong>1ère phase:</strong></p>
+            <ul class="text-list">
+              <li>Débrayer: manitsaka embrayage ary mametraka vitesse 1ère.</li>
+              <li>Mandefa clignotant gauche ary mijery rétroviseur.</li>
+              <li>Ahodina ny volant araka ny lalana hivoahana.</li>
+            </ul>
+            <p><strong>2ème phase:</strong></p>
+            <ul class="text-list">
+              <li>Mamoaka embrayage moramora ary manome accélérateur moramora.</li>
+              <li>Mamoaka frein à main rehefa vonona ny fiara.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>FOMBA FAMINDRANA VITESSE</h3>
+            <p>Refy fampianarana hita ao amin’ny boky:</p>
+            <ul class="text-list">
+              <li>1ère: 0 km/h hatramin’ny 25 km/h.</li>
+              <li>2ème: 25 km/h hatramin’ny 45 km/h.</li>
+              <li>3ème: manomboka eo amin’ny 50 km/h, arakaraka ny feon’ny moteur.</li>
+            </ul>
+            <p>Ny famindrana vitesse dia mbola miankina amin’ny fiara, ny lalana ary ny toromariky ny mpampianatra.</p>
+          </article>
+          <article class="definition-card">
+            <h3>DÉMARRAGE EN CÔTE</h3>
+            <p>Mijanona tsara: hitsahina ny frein sy ny embrayage.</p>
+            <p><strong>1ère phase:</strong></p>
+            <ul class="text-list">
+              <li>Sintonina ny frein à main.</li>
+              <li>Averina 1ère ny vitesse sady manitsaka embrayage.</li>
+            </ul>
+            <p><strong>2ème phase:</strong></p>
+            <ul class="text-list">
+              <li>Manome accélérateur moramora.</li>
+              <li>Mamoaka embrayage moramora.</li>
+              <li>Mitady ny point d’attaque amin’ny fifandanjan’ny accélérateur sy embrayage.</li>
+              <li>Mamoaka frein à main.</li>
+              <li>Rehefa mihetsika moramora ny fiara dia manampy accélérateur ary mamoaka embrayage tsikelikely.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>MARCHE ARRIÈRE ET CRÉNEAU</h3>
+            <p>Créneau: mampiditra fiara eo anelanelan’ny fiara roa.</p>
+            <ul class="text-list">
+              <li>Tsy tokony hihoatra ny elanelana ilaina amin’ny fiara eo aloha.</li>
+              <li>Manao marche arrière moramora.</li>
+              <li>Mampiasa détresse na clignotant araka ny toromariky ny mpampianatra.</li>
+              <li>Mampilahatra ny fiara amin’ny fiara eo aloha.</li>
+              <li>Mihemotra moramora; rehefa tonga eo amin’ny vodin’ilay fiara eo aloha ny pneu dia ahodina ny volant.
+              </li>
+              <li>Tokony hahazo zoro 45° eo ho eo ny fiara sy ny trottoir.</li>
+              <li>Rehefa afaka ny lohan’ny fiara dia averina tsikelikely ny volant.</li>
+              <li>Ampilahatra amin’ny fiara eo aloha sy ny trottoir ny fiara.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="page-A">
+        <header class="lesson-head">
+          <div class="page-badge">A</div>
+          <div>
+            <span class="kicker">Pejy A</span>
+            <h2>Annexe — Sokajin’ny permis sy taratasy</h2>
+            <p>Fanampiny efa nangatahina: sokajin’ny permis sy famaritana ireo taratasy lehibe.</p>
+          </div>
+        </header>
+        <div class="definition-content">
+          <article class="definition-card">
+            <h3>Sokajin’ny permis</h3>
+            <ul class="text-list">
+              <li><strong>Permis A:</strong> moto sy motocyclette.</li>
+              <li><strong>Permis A’ na A1:</strong> moto maivana na vélomoteur.</li>
+              <li><strong>Permis B:</strong> fiara maivana sy fiara particulier.</li>
+              <li><strong>Permis C:</strong> kamiao sy fiara mitondra entana mavesatra.</li>
+              <li><strong>Permis D:</strong> bus, autocar ary fiara fitateram-bahoaka.</li>
+              <li><strong>Permis E:</strong> fiara miaraka amin’ny remorque lehibe.</li>
+              <li><strong>Permis F:</strong> fiara namboarina manokana hifanaraka amin’ny mpamily.</li>
+            </ul>
+          </article>
+          <article class="definition-card">
+            <h3>Taratasy sy lanja</h3>
+            <p><strong>Carte grise:</strong> certificat d’immatriculation misy ny mombamomba ny fiara sy ny tompony.</p>
+            <p><strong>Visite technique:</strong> fanaraha-maso ny frein, direction, jiro, kodiarana, moteur, chassis
+              ary fitaovana.</p>
+            <p><strong>Assurance:</strong> contrat miantoka ny responsabilité civile sy garanties fanampiny.</p>
+            <p><strong>PTAC:</strong> poids total autorisé en charge.</p>
+            <p><strong>Poids à vide:</strong> lanjan’ny fiara tsy misy entana sy mpandeha.</p>
+            <p><strong>Charge utile:</strong> PTAC minus poids à vide.</p>
+            <p><strong>Licence de transport:</strong> fahazoan-dalana amin’ny fitaterana matihanina.</p>
+            <p><strong>Autorisation de ligne:</strong> fahazoan-dalana hiasa amin’ny zotra voafaritra.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Auto-école Madagascar — Lesona 27 pejy · Pictogrammes réglementaires :
+        <a href="https://equipementsdelaroute.cerema.fr/signaux-au-format-svg-a654.html" target="_blank"
+          rel="noopener">Cerema, Licence Ouverte 2.0</a>
+      </footer>
+    </main>
+  </div>
+  <script>
+    const body = document.body, sidebar = document.getElementById('sidebar'), overlay = document.getElementById('overlay');
+    const menuBtn = document.getElementById('menuBtn'), themeBtn = document.getElementById('themeBtn'), progress = document.getElementById('progress');
+    const links = [...document.querySelectorAll('.nav-link')];
+    const officialSignFiles = [
+      'A1a.svg', 'A1b.svg', 'A1c.svg', 'A1d.svg', 'A3.svg', 'A3a.svg', 'A3b.svg', 'A1c.svg',
+      'A2a.svg', 'A4.svg', 'A4.svg', 'AK5.svg', 'A6.svg', 'A13a.svg', 'A13b.svg', 'A15a1.svg',
+      'A14.svg', 'A16.svg', 'A17.svg', 'A18.svg', 'A19.svg', 'A8.svg', 'A20.svg', 'A21.svg',
+      'A23.svg', 'AB1.svg', 'AB2.svg', 'AB3a.svg', 'AB3b.svg', 'AB6.svg', 'AB6.svg', 'AB1.svg',
+      'AB2.svg', 'AB3a.svg', 'AB4.svg', 'AB6.svg', 'AB7.svg', 'A7.svg', 'A8.svg', 'A7.svg',
+      'A8.svg', 'G1.svg', 'J10-g.svg', 'J11.svg', 'J12.svg',
+      'B1.svg', 'B0.svg', 'B2a.svg', 'B2b.svg', 'B2c.svg', 'B3.svg', 'B3a.svg', 'B4.svg',
+      'B5c.svg', 'B6a3.svg', 'B6a1.svg', 'B6d.svg', 'B7b.svg', 'B8.svg', 'B9b.svg',
+      'B9c.svg', 'B9d.svg', 'B11.svg', 'B12.svg', 'B13.svg', 'B14_50.svg', 'B7b.svg',
+      'B16.svg', 'B9g.svg', 'B9h.svg', 'B15.svg',
+      'B21-1.svg', 'B21-2.svg', 'B22a.svg', 'B21a1.svg', 'B21e.svg', 'B25-30.svg',
+      'B21a1.svg', 'B21c1.svg', 'B21c2.svg', 'B29_ex1.svg', 'B31.svg', 'B50a.svg',
+      'B33_50.svg', 'B34.svg', 'B35.svg', 'B43.svg', 'B50a.svg', 'B6b3.svg',
+      'C1a.svg', 'C1c.svg', 'CE2a.svg', 'C3.svg', 'CE1.svg', 'EB10.svg', 'CE4a.svg',
+      'C18.svg', 'A15a1.svg', null
+    ];
+    document.querySelectorAll('.sign-card').forEach((card, index) => {
+      const file = officialSignFiles[index];
+      const visual = card.querySelector('.sign-visual');
+      const label = card.querySelector('h3')?.textContent.trim();
+      if (!file || !visual || !label) return;
+      const image = document.createElement('img');
+      image.className = 'sign-image';
+      image.src = `assets/signs/${file}`;
+      image.alt = label;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      visual.replaceChildren(image);
+    });
+    links.forEach(a => {
+      const href = a.getAttribute('href');
+      if (!href.startsWith('#page-')) return;
+      const section = document.querySelector(href);
+      const title = section?.querySelector('h2');
+      const number = a.querySelector('span');
+      if (title && number) a.replaceChildren(number, document.createTextNode(title.textContent));
+    });
+    function closeMenu() { sidebar.classList.remove('open'); overlay.classList.remove('open') }
+    menuBtn.addEventListener('click', () => { sidebar.classList.toggle('open'); overlay.classList.toggle('open') });
+    overlay.addEventListener('click', closeMenu);
+    links.forEach(a => a.addEventListener('click', closeMenu));
+    if (localStorage.getItem('bookExactTheme') === 'dark') { body.classList.add('dark'); themeBtn.textContent = '☀' }
+    themeBtn.addEventListener('click', () => { body.classList.toggle('dark'); const d = body.classList.contains('dark'); themeBtn.textContent = d ? '☀' : '☾'; localStorage.setItem('bookExactTheme', d ? 'dark' : 'light') });
+    function updateProgress() { const y = document.documentElement.scrollTop || document.body.scrollTop; const h = document.documentElement.scrollHeight - document.documentElement.clientHeight; progress.style.width = (h ? y / h * 100 : 0) + '%' }
+    window.addEventListener('scroll', updateProgress, { passive: true }); updateProgress();
+    const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }), { threshold: .04 });
+    document.querySelectorAll('.reveal').forEach(x => reveal.observe(x));
+    const active = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(a => a.classList.remove('active')); const a = document.querySelector('.nav-link[href="#' + e.target.id + '"]'); if (a) a.classList.add('active') }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => active.observe(s));
+    window.addEventListener('resize', () => { if (innerWidth > 900) closeMenu() });
+  </script>
+</body>
+
+</html>
