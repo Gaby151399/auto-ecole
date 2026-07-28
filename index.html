@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
     content="Fianarana auto-école eto Madagasikara amin'ny teny Malagasy, définitions complètes et panneaux illustrés.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <title>Auto-école Madagascar — Définitions complètes et panneaux</title>
   <style>
     :root {
@@ -391,6 +392,27 @@
       box-shadow: var(--shadow)
     }
 
+    .hero-video {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3, 18, 35, .94) 0%, rgba(5, 39, 55, .82) 52%, rgba(10, 72, 75, .60) 100%),
+        linear-gradient(0deg, rgba(2, 12, 27, .26), rgba(2, 12, 27, .26))
+    }
+
     .hero:after {
       content: "";
       position: absolute;
@@ -399,7 +421,13 @@
       border: 44px solid rgba(255, 255, 255, .06);
       border-radius: 50%;
       right: -110px;
-      top: -120px
+      top: -120px;
+      z-index: 2
+    }
+
+    .hero>:not(.hero-video) {
+      position: relative;
+      z-index: 3
     }
 
     .badge {
@@ -1037,7 +1065,8 @@
       .sidebar,
       .overlay,
       .progress,
-      .hero-actions {
+      .hero-actions,
+      .hero-video {
         display: none !important
       }
 
@@ -1066,6 +1095,10 @@
     }
 
     @media(prefers-reduced-motion:reduce) {
+
+      .hero-video {
+        display: none
+      }
 
       *,
       *:before,
@@ -1132,6 +1165,10 @@
     </aside>
     <main>
       <section class="hero" id="fandraisana">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+          poster="assets/auto-ecole-cover.jpg" aria-hidden="true">
+          <source src="assets/auto-ecole-cover.mp4" type="video/mp4">
+        </video>
         <span class="badge">🇲🇬 Boky manontolo</span>
         <h2>Fianarana auto-école amin’ny teny Malagasy</h2>
         <p>
@@ -3688,7 +3725,9 @@
       <footer class="footer">
         Auto-école Madagascar — Lesona 27 pejy · Pictogrammes réglementaires :
         <a href="https://equipementsdelaroute.cerema.fr/signaux-au-format-svg-a654.html" target="_blank"
-          rel="noopener">Cerema, Licence Ouverte 2.0</a>
+          rel="noopener">Cerema, Licence Ouverte 2.0</a> · Vidéo :
+        <a href="https://mixkit.co/free-stock-video/busy-streets-1595/" target="_blank"
+          rel="noopener">Mixkit Free License</a>
       </footer>
     </main>
   </div>
